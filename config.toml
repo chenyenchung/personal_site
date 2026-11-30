@@ -53,7 +53,7 @@ enableRobotsTXT = true
 
   [params.macademia.home]
     eyebrow = "Developmental Neurobiology / Gene Regulation / Machine Learning"
-    role = "M.D., Ph.D. · Adjunct Research Assistant Professor, Temple University"
+    role = "Adjunct Research Assistant Professor, Temple University"
     avatar_alt = "Portrait of Yen-Chung Chen"
     summary_section = "about"
     publications_section = "publications"
