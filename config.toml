@@ -73,19 +73,19 @@ enableRobotsTXT = true
   [[params.macademia.projects.items]]
     tag = "visual-system-patterning"
     label = "Visual System Patterning"
-    summary = "Spatial and temporal patterning mechanisms that generate neuronal diversity in the Drosophila visual system."
+    summary = "How spatial, temporal, and Notch cues act through chromatin memory and cis-regulatory logic to generate neuronal diversity in the Drosophila visual system."
     featured = true
 
   [[params.macademia.projects.items]]
     tag = "spinal-motor-neuron-development"
     label = "Spinal Motor Neuron Development"
-    summary = "Development, identity, and degeneration of spinal motor neuron subtypes."
+    summary = "Transcriptional specification, hPSC differentiation, and selective vulnerability of mammalian spinal motor neuron subtypes."
     featured = true
 
   [[params.macademia.projects.items]]
     tag = "collaborations"
     label = "Collaborations"
-    summary = "External collaborations using single-cell and transcriptomic analyses across tissues, species, and biological questions."
+    summary = "Cross-lab collaborations in single-cell genomics, social-insect plasticity, comparative atlases, and post-transcriptional regulation."
     featured = false
 
   [params.macademia.search]
