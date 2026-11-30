@@ -6,7 +6,7 @@ authors:
   - Yen-Chung Chen
 slides: /slides/20230810_marker_combo/slidedeck.html
 tags:
-  - Genomics
+  - cell-type-targeting
 ---
 
 Molecular diversity is accessible nowadays, but our ability to detect and

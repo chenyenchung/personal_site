@@ -78,10 +78,16 @@ enableRobotsTXT = true
     featured = true
 
   [[params.macademia.projects.items]]
+    tag = "cell-type-targeting"
+    label = "Cell-Type Targeting"
+    summary = "Finding marker combinations that single out cell types in single-cell data, robust to clustering resolution, and turning them into reagents."
+    featured = true
+
+  [[params.macademia.projects.items]]
     tag = "spinal-motor-neuron-development"
     label = "Spinal Motor Neuron Development"
     summary = "Transcriptional specification, hPSC differentiation, and selective vulnerability of mammalian spinal motor neuron subtypes."
-    featured = true
+    featured = false
 
   [[params.macademia.projects.items]]
     tag = "collaborations"

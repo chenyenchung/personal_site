@@ -5,8 +5,7 @@ summary: An algorithm of finding actionable marker combinations at single-cell l
 authors:
   - Yen-Chung Chen
 tags:
-  - Genomics
-  - Statistics
+  - cell-type-targeting
 ---
 
 Recent advances in high-throughput profiling have revolutionized our understanding of cellular diversity with unprecedented resolution. Numerous novel cell types have been discovered in health and diseases. Genetic access to these ever-expanding molecular cell types is essential not only for visualizing these cell types in vivo but also for deciphering the functions of genes expressed in these cell types. While the wealth of genetic tools available in Drosophila has enabled sophisticated cell-type-specific genetic manipulation, it is still challenging to target novel cell types that are only defined by transcriptome: First, genetic drivers based on enhancers do not always reproduce the expression of a specific gene and therefore hard to select based on gene expression. Secondly, genetic drivers like the Gal4/UAS system are binary and might not reflect quantitative differences of gene expression. Finally, one marker is rarely sufficient to identify a unique cell type and instead labels multiple cell types. There is therefore a need for a method that finds single or combinations of binary markers that are predictable from single-cell transcriptomic datasets and optimized for their joint specificity when used in intersection.

@@ -18,7 +18,7 @@ journal: "Proceedings of the National Academy of Sciences"
 journal_short: "Proc. Natl. Acad. Sci. U.S.A."
 year: 2023
 tags:
-  - "visual-system-patterning"
+  - "cell-type-targeting"
 featured: true
 code: "https://github.com/chenyenchung/scMarco"
 ---
