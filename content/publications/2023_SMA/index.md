@@ -26,6 +26,5 @@ year: 2023
 tags:
   - "spinal-motor-neuron-development"
 featured: false
-image: "/publications/2023_SMA.jpg"
 cofirst: "3"
 ---

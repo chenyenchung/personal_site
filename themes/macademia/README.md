@@ -132,7 +132,6 @@ year: 2024
 tags:                                    # ordinary tags; configured project tags render as projects
   - "visual-system-patterning"
 featured: true                           # controls homepage featured list
-image: "/publications/2024_dm.jpg"       # optional, currently unused on the row
 fulltext: "/publications/2024_dm.pdf"    # optional → "Full text ↗" pill
 behind_the_scene: "post-slug"            # optional → "Behind the Scene →" pill
 ---
@@ -143,7 +142,7 @@ Field semantics:
 - **`fulltext`** (preferred) / `full_text` (legacy): static asset path or external URL → "Full text ↗" pill.
 - **`behind_the_scene`** (preferred) / `bts` (legacy): `posts/`-relative slug, absolute path, or external URL → "Behind the Scene →" pill.
 - **No DOI button**: The title is the journal link; a separate DOI button would be redundant.
-- **Author bolding**: `partials/publication-card.html` wraps the literal string `"Yen-Chung Chen"` in `<strong class="self-author">`. To rebrand, change that string in the partial.
+- **Author bolding**: `partials/publication-card.html` bolds any author name listed in `params.macademia.selfAuthor` with `<strong class="self-author">`.
 
 ### Disabling single publication pages
 
@@ -168,7 +167,7 @@ cascade:
 ## Search
 
 - **Index source**: `layouts/index.json` emits `/index.json` at build time. It iterates `.Site.Pages` plus, for each allowed section, `.Site.GetPage(section).Pages` — this second pass is what catches publications when single rendering is disabled.
-- **Allowed sections**: `params.macademia.search.sections` (defaults to `["about", "posts", "projects", "awards", "talks", "courses", "publications"]`).
+- **Allowed sections**: `params.macademia.search.sections` (defaults to `["about", "posts", "projects", "awards", "talks", "publications"]`).
 - **Per-page exclusion**: set `private: true` or `exclude_search: true` in frontmatter.
 - **Permalinks**: for unrendered publications, the search result links to `doi_url` (fallback `fulltext`, `full_text`, then RelPermalink).
 - **Client**: `static/js/search.js` fetches the index, scores by term hits in title/summary/authors/tags/body, sorts by score then date, caps at 30. UI lives at `/search/` (a `search.md` page picks up `layouts/search/single.html`).
@@ -192,11 +191,11 @@ cascade:
 ```
 layouts/
   _default/
-    baseof.html      # html shell, font/preconnect, header + footer + JS
+    baseof.html      # html shell, favicon, OpenGraph, font/preconnect, header + footer + JS
     list.html        # branches by section class (post, publications, project-tags, page)
     single.html      # branches by section class
-    taxonomy.html    # /tags/<tag>/ index
-    terms.html       # /tags/ overview
+  taxonomy.html      # /tags/ overview (Projects + Topics)
+  term.html          # /tags/<tag>/ index (grouped by section for configured projects)
   index.html         # homepage hero + featured pubs + projects + recent posts
   index.json         # search index emitter
   search/single.html # /search/ form + results
@@ -209,7 +208,6 @@ layouts/
     page-meta.html         # date · authors · tags row
     publication-card.html  # compact publication row
     publication-links.html # Full text + Behind the Scene pills
-    project-badges.html    # project tag badges (resolves configured tags to labels)
     project-card.html      # project cards for configured project tags
     macademia/
       brush.html             # matcha brushstroke SVG

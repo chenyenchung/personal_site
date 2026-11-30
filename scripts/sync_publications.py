@@ -168,7 +168,6 @@ def build_record(source: dict, message: dict) -> dict:
         "year": year,
         "tags": source.get("tags", []),
         "featured": bool(source.get("featured", False)),
-        "image": source.get("image", ""),
         "full_text": source.get("full_text", ""),
         "bts": source.get("bts", ""),
         "cofirst": source.get("cofirst"),
@@ -189,11 +188,10 @@ def build_record_from_cache(source: dict, cached: dict) -> dict:
         "year": cached.get("year"),
         "tags": cached.get("tags", []),
         "featured": bool(cached.get("featured", False)),
-        "image": cached.get("image", ""),
         "full_text": cached.get("full_text", ""),
         "bts": cached.get("bts", ""),
     }
-    for key in ("title", "authors", "journal", "journal_short", "tags", "image", "full_text", "bts"):
+    for key in ("title", "authors", "journal", "journal_short", "tags", "full_text", "bts"):
         if source.get(key):
             record[key] = source[key]
     if "featured" in source:
@@ -242,7 +240,6 @@ def front_matter(record: dict) -> str:
         ("year", record.get("year")),
         ("tags", record.get("tags")),
         ("featured", record.get("featured", False)),
-        ("image", record.get("image")),
         ("full_text", record.get("full_text")),
         ("bts", record.get("bts")),
         ("cofirst", record.get("cofirst")),

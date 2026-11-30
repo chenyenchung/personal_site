@@ -21,5 +21,8 @@ http://www.yenchungchen.com/* https://www.yenchungchen.com/:splat   301!
 /publications/:slug/           /publications/                  301
 /award/                        /awards/                        301
 /award/:slug/                  /awards/:slug/                  301
+/talk/                         /talks/                         301
+/talk/:slug/                   /talks/:slug/                   301
 /:year/:month/:day/:slug/      /posts/:slug/                   301
 /projects/applied-genomics/    /tags/collaborations/          301
+/projects/:slug/               /tags/:slug/                    301

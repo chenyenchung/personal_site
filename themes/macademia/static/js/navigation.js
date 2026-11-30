@@ -1,7 +1,7 @@
 (function () {
   document.documentElement.classList.add("has-js");
 
-  const breakpoint = window.matchMedia("(max-width: 820px)");
+  const breakpoint = window.matchMedia("(max-width: 1020px)");
   const button = document.querySelector("[data-menu-toggle]");
   const menu = document.querySelector("[data-site-menu]");
 

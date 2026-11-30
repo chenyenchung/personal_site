@@ -3,19 +3,56 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{- $pageTitle := .Title -}}
     {{- $desc := .Site.Params.description -}}
+    {{- if eq .Kind "term" -}}
+      {{- $tag := path.Base .RelPermalink -}}
+      {{- if partial "macademia/project-is-tag.html" (dict "site" .Site "tag" $tag) -}}
+        {{- $pageTitle = partial "macademia/project-label.html" (dict "site" .Site "tag" $tag) -}}
+        {{- with (partial "macademia/project-summary.html" (dict "site" .Site "tag" $tag)) -}}
+          {{- $desc = . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
     {{- with .Description -}}
       {{- $desc = . -}}
     {{- else -}}
       {{- with .Params.summary -}}
         {{- $desc = . -}}
       {{- else -}}
-        {{- with .Summary -}}{{- $desc = . -}}{{- end -}}
+        {{- if eq $desc .Site.Params.description -}}
+          {{- with .Summary -}}{{- $desc = . -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $cleanDesc := $desc | plainify | truncate 160 -}}
+    {{- $fullTitle := cond .IsHome .Site.Title (printf "%s | %s" $pageTitle .Site.Title) -}}
+    {{- $ogImage := "" -}}
+    {{- with .Resources.GetMatch "featured.*" -}}
+      {{- $ogImage = .Permalink -}}
+    {{- else -}}
+      {{- with .Site.Params.avatar -}}
+        {{- $ogImage = . | absURL -}}
       {{- end -}}
     {{- end }}
-    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ $desc | plainify | truncate 160 }}">
+    <title>{{ $fullTitle }}</title>
+    <meta name="description" content="{{ $cleanDesc }}">
     <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+    <meta property="og:site_name" content="{{ .Site.Title }}">
+    <meta property="og:title" content="{{ $fullTitle }}">
+    <meta property="og:description" content="{{ $cleanDesc }}">
+    <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    {{- with $ogImage }}
+    <meta property="og:image" content="{{ . }}">
+    {{- end }}
+    <meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
+    <meta name="twitter:title" content="{{ $fullTitle }}">
+    <meta name="twitter:description" content="{{ $cleanDesc }}">
+    {{- with $ogImage }}
+    <meta name="twitter:image" content="{{ . }}">
+    {{- end }}
     {{ with .Site.Params.fonts.google_stylesheets }}
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

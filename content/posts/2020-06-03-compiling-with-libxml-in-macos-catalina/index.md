@@ -17,7 +17,7 @@ When compiling Emacs 28.05, `make bootstrap` failed with `fatal error: 'libxml/t
 
 ## Troubleshooting
 
-The error message pointed out the culprit, `libxml`. It is not a part of the MacOS nor the Xcode command line tools now, but I have installed it with `homebrew` a while ago (because the `xml` package in R also depends on it, and [I struggled quite a while with it](/2018/08/02/installing-r-package-xml-on-macos-10-13-6/).)
+The error message pointed out the culprit, `libxml`. It is not a part of the MacOS nor the Xcode command line tools now, but I have installed it with `homebrew` a while ago (because the `xml` package in R also depends on it, and [I struggled quite a while with it]({{< ref "/posts/2018-08-02-installing-r-package-xml-on-macos-10-13-6" >}}).)
 
 To tell the compiler where to find `libxml`, I first tried to set `LDFLAGS="-L /usr/local/opt/libxml2/lib"` and `CPPFLAGS="-I /usr/local/opt/libxml2/include"`. I made two mistakes here: First, I edit `src/Makefile` instead of the one in the `emacs` directory. However, it does not matter after all because `make bootstrap` attempts to compile in a clean state and the old Makefile that I edited is removed before compiling.
 

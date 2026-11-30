@@ -13,10 +13,8 @@ enableRobotsTXT = true
 
 [permalinks]
   posts = "/posts/:slug/"
-  projects = "/projects/:slug/"
   publications = "/publications/:slug/"
   talks = "/talks/:slug/"
-  courses = "/courses/:slug/"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
@@ -29,7 +27,7 @@ enableRobotsTXT = true
       unsafe = true
   [markup.highlight]
     codeFences = true
-    style = "github"
+    style = "gruvbox"
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3
@@ -88,7 +86,7 @@ enableRobotsTXT = true
 
   [params.macademia.search]
     enabled = true
-    sections = ["about", "posts", "projects", "awards", "talks", "courses", "publications"]
+    sections = ["about", "posts", "projects", "awards", "talks", "publications"]
     placeholder = "Search posts, publications, projects"
 
   [params.macademia.profile]
@@ -217,11 +215,6 @@ enableRobotsTXT = true
   name = "Talks"
   url = "/talks/"
   weight = 60
-
-[[menu.main]]
-  name = "Courses"
-  url = "/courses/"
-  weight = 70
 
 [[menu.main]]
   name = "CV"

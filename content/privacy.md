@@ -3,15 +3,7 @@ title: Privacy Policy
 date: "2026-04-26T00:00:00-04:00"
 lastmod: "2026-04-26T00:00:00-04:00"
 draft: false
-share: false
-commentable: false
-editable: false
 exclude_search: true
-
-# Optional header image (relative to `static/img/` folder).
-header:
-  caption: "Photo by [Dan Nelson](https://unsplash.com/@danny144) on [Unsplash](https://unsplash.com/)"
-  image: "privacy.jpg"
 ---
 
 ## Who I am

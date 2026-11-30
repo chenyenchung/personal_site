@@ -20,5 +20,4 @@ year: 2022
 tags:
   - "collaborations"
 featured: false
-image: "/publications/2022_APA.jpg"
 ---

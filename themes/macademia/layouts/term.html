@@ -7,16 +7,18 @@
   {{ end }}
   <section class="page-shell">
     <header class="page-heading">
+      <p class="eyebrow">{{ if $isProject }}Project{{ else }}Tag{{ end }}</p>
       <h1>{{ $title }}</h1>
       {{ if $isProject }}
         {{ with (partial "macademia/project-summary.html" (dict "site" .Site "tag" $tag)) }}
-          <p>{{ . }}</p>
+          <p class="page-heading-summary">{{ . }}</p>
         {{ else }}
-          <p>{{ len .Pages }} {{ cond (eq (len .Pages) 1) "entry" "entries" }} tagged {{ $title }}.</p>
+          <p class="page-heading-summary">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "entry" "entries" }} tagged {{ $title }}.</p>
         {{ end }}
       {{ else }}
-        <p>{{ len .Pages }} {{ cond (eq (len .Pages) 1) "entry" "entries" }} tagged {{ .Title }}.</p>
+        <p class="page-heading-summary">{{ len .Pages }} {{ cond (eq (len .Pages) 1) "entry" "entries" }} tagged {{ .Title }}.</p>
       {{ end }}
+      {{ partial "macademia/brush.html" (dict "width" 120) }}
     </header>
     {{ if $isProject }}
       {{ $pages := .Pages }}
@@ -45,11 +47,25 @@
         {{ end }}
       {{ end }}
     {{ else }}
-      <div class="item-list">
-        {{ range .Pages.ByDate.Reverse }}
-          {{ partial "page-card.html" . }}
-        {{ end }}
-      </div>
+      {{ $pubPages := where .Pages "Section" "publications" }}
+      {{ $otherPages := where .Pages "Section" "ne" "publications" }}
+      {{ if $otherPages }}
+        <div class="item-list">
+          {{ range $otherPages.ByDate.Reverse }}
+            {{ partial "page-card.html" . }}
+          {{ end }}
+        </div>
+      {{ end }}
+      {{ if $pubPages }}
+        <section class="related-section">
+          <h2>{{ partial "macademia/section-name.html" (dict "site" .Site "section" "publications") }}</h2>
+          <div class="pub-row-list">
+            {{ range $pubPages.ByDate.Reverse }}
+              {{ partial "publication-card.html" . }}
+            {{ end }}
+          </div>
+        </section>
+      {{ end }}
     {{ end }}
   </section>
 {{ end }}

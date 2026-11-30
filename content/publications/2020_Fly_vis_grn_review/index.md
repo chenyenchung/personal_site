@@ -13,5 +13,4 @@ year: 2020
 tags:
   - "visual-system-patterning"
 featured: false
-image: "/publications/2020_Fly_vis_grn_review.jpg"
 ---

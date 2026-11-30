@@ -42,7 +42,6 @@
   tags:
     - visual-system-patterning
   featured: true
-  image: /publications/2024_dm.jpg
 
 - slug: 2023_split_G4
   label: Predictive cell-type-specific split-GAL4 reagents
@@ -50,7 +49,6 @@
   tags:
     - visual-system-patterning
   featured: true
-  image: /publications/2023_split_G4.jpg
 
 - slug: 2023_agingFCA
   label: Aging Fly Cell Atlas
@@ -58,7 +56,6 @@
   tags:
     - collaborations
   featured: false
-  image: /publications/2023_agingFCA.jpg
 
 - slug: 2023_SMA
   label: MiR34 dysregulation contributes to spinal muscular atrophy
@@ -67,7 +64,6 @@
     - spinal-motor-neuron-development
   featured: false
   cofirst: 3
-  image: /publications/2023_SMA.jpg
 
 - slug: 2023_scMN
   label: Single-cell transcriptomic analysis of mammalian spinal motor neurons
@@ -76,7 +72,6 @@
     - spinal-motor-neuron-development
   featured: false
   cofirst: 2
-  image: /publications/2023_scMN.png
 
 - slug: 2022_APA
   label: Alternative polyadenylation in Drosophila
@@ -84,7 +79,6 @@
   tags:
     - collaborations
   featured: false
-  image: /publications/2022_APA.jpg
 
 - slug: 2022_rec_4_early_career
   label: Improving research culture as early-career researchers
@@ -98,7 +92,6 @@
     - visual-system-patterning
   featured: false
   cofirst: 3
-  image: /publications/2022_ttf_scL3.png
 
 - slug: 2022_stpatterning_integration_review
   label: Integration of spatial and temporal patterning review
@@ -106,7 +99,6 @@
   tags:
     - visual-system-patterning
   featured: true
-  image: /publications/2022_stpatterning_integration_review.png
 
 - slug: 2021_scdev_opticlobe
   label: Visual system developmental atlas in Drosophila melanogaster
@@ -115,7 +107,6 @@
     - visual-system-patterning
   featured: false
   cofirst: 2
-  image: /publications/2021_scdev_opticlobe.png
 
 - slug: 2020_Fly_vis_grn_review
   label: Gene regulatory networks in Drosophila visual system development
@@ -126,7 +117,6 @@
   tags:
     - visual-system-patterning
   featured: false
-  image: /publications/2020_Fly_vis_grn_review.jpg
 
 - slug: 2019_ALS_mir
   label: Mir-17-92 and motor neuron resistance to ALS-associated degeneration
@@ -135,7 +125,6 @@
   tags:
     - spinal-motor-neuron-development
   featured: false
-  image: /publications/2019_ALS_mir.jpg
 
 - slug: 2018_Meg3_Hox
   label: Dlk1-Dio3 lncRNAs maintain motor neuron fate
@@ -143,4 +132,3 @@
   tags:
     - spinal-motor-neuron-development
   featured: false
-  image: /publications/2018_Meg3_Hox.jpg

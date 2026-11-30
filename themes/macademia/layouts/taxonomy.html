@@ -1,0 +1,54 @@
+{{ define "main" }}
+  {{ $projectTags := partial "macademia/project-tags.html" (dict "site" .Site) }}
+  {{ $termsBySlug := dict }}
+  {{ $topicTerms := slice }}
+  {{ range .Data.Terms.Alphabetical }}
+    {{ $slug := path.Base .Page.RelPermalink }}
+    {{ $termsBySlug = merge $termsBySlug (dict $slug .) }}
+    {{ if not (partial "macademia/project-is-tag.html" (dict "site" $.Site "tag" $slug)) }}
+      {{ $topicTerms = $topicTerms | append . }}
+    {{ end }}
+  {{ end }}
+  <section class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">Index</p>
+      <h1>{{ .Title }}</h1>
+      <p class="page-heading-summary">Browse entries by project or topic.</p>
+      {{ partial "macademia/brush.html" (dict "width" 120) }}
+    </header>
+    {{ $activeProjects := slice }}
+    {{ range $projectTags }}
+      {{ with (index $termsBySlug .) }}
+        {{ $activeProjects = $activeProjects | append (dict "slug" .Page.Data.Term "term" .) }}
+      {{ end }}
+    {{ end }}
+    {{ if $activeProjects }}
+      <section class="related-section">
+        <h2>Projects</h2>
+        <div class="tag-grid">
+          {{ range $activeProjects }}
+            {{ $slug := path.Base .term.Page.RelPermalink }}
+            {{ $label := partial "macademia/project-label.html" (dict "site" $.Site "tag" $slug) }}
+            <a class="tag-card" href="{{ .term.Page.RelPermalink }}">
+              <span>{{ $label }}</span>
+              <small>{{ .term.Count }}</small>
+            </a>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    {{ if $topicTerms }}
+      <section class="related-section">
+        <h2>Topics</h2>
+        <div class="tag-grid">
+          {{ range $topicTerms }}
+            <a class="tag-card" href="{{ .Page.RelPermalink }}">
+              <span>{{ .Page.Title }}</span>
+              <small>{{ .Count }}</small>
+            </a>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  </section>
+{{ end }}

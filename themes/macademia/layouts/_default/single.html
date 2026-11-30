@@ -12,14 +12,8 @@
             {{ with (.Params.journal_short | default .Params.journal) }}<span>{{ . }}</span>{{ end }}
           </p>
         </div>
-        {{ partial "project-badges.html" . }}
         {{ partial "publication-links.html" . }}
       </header>
-      {{ with .Params.image }}
-        <figure class="page-featured-image">
-          <img src="{{ . | relURL }}" alt="">
-        </figure>
-      {{ end }}
       {{ with .Content }}
         <div class="prose">{{ . }}</div>
       {{ end }}

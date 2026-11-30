@@ -17,5 +17,4 @@ year: 2024
 tags:
   - "visual-system-patterning"
 featured: true
-image: "/publications/2024_dm.jpg"
 ---

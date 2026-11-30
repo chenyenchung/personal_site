@@ -19,6 +19,5 @@ year: 2019
 tags:
   - "spinal-motor-neuron-development"
 featured: false
-image: "/publications/2019_ALS_mir.jpg"
 cofirst: "2"
 ---

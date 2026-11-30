@@ -15,6 +15,10 @@
   <div class="site-header-tools" id="site-menu" data-site-menu>
     <nav class="site-nav" aria-label="Main navigation">
       {{ $current := .RelPermalink }}
+      {{ $isProjectTerm := false }}
+      {{ if eq .Kind "term" }}
+        {{ $isProjectTerm = partial "macademia/project-is-tag.html" (dict "site" .Site "tag" (path.Base $current)) }}
+      {{ end }}
       {{ range .Site.Menus.main }}
         {{ $hide := false }}
         {{ if ne $navigation.hide_empty_sections false }}
@@ -37,6 +41,9 @@
         {{ $url := .URL | relURL }}
         {{ $active := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }}
         {{ if and (not $active) (ne .URL "/") (hasPrefix $current $url) }}
+          {{ $active = true }}
+        {{ end }}
+        {{ if and (not $active) $isProjectTerm (eq .URL "/projects/") }}
           {{ $active = true }}
         {{ end }}
         <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ $url }}">{{ .Name }}</a>

@@ -37,5 +37,4 @@ year: 2023
 tags:
   - "collaborations"
 featured: false
-image: "/publications/2023_agingFCA.jpg"
 ---

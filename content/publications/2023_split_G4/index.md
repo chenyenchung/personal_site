@@ -20,5 +20,4 @@ year: 2023
 tags:
   - "visual-system-patterning"
 featured: true
-image: "/publications/2023_split_G4.jpg"
 ---

@@ -1,6 +1,6 @@
 {{- $macademia := .Site.Params.macademia | default dict -}}
 {{- $search := $macademia.search | default dict -}}
-{{- $allowed := $search.sections | default (slice "about" "posts" "projects" "awards" "talks" "courses" "publications") -}}
+{{- $allowed := $search.sections | default (slice "about" "posts" "projects" "awards" "talks" "publications") -}}
 {{- $projectTags := partial "macademia/project-tags.html" (dict "site" .Site) -}}
 {{- $items := slice -}}
 {{- $seen := dict -}}

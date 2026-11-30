@@ -14,5 +14,4 @@ year: 2022
 tags:
   - "visual-system-patterning"
 featured: true
-image: "/publications/2022_stpatterning_integration_review.png"
 ---
