@@ -1,5 +1,10 @@
 {{- $site := .site -}}
-{{- $tag := .tag -}}
-{{- $projects := $site.Params.macademia.projects | default dict -}}
-{{- $summaries := $projects.summaries | default dict -}}
-{{- return ((index $summaries $tag) | default "") -}}
+{{- $tag := .tag | urlize -}}
+{{- $items := partial "macademia/project-items.html" (dict "site" $site) -}}
+{{- $summary := "" -}}
+{{- range $items -}}
+  {{- if eq .tag $tag -}}
+    {{- $summary = .summary -}}
+  {{- end -}}
+{{- end -}}
+{{- return $summary -}}

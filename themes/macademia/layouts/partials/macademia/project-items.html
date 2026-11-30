@@ -1,0 +1,32 @@
+{{- $site := .site -}}
+{{- $projects := $site.Params.macademia.projects | default dict -}}
+{{- $result := slice -}}
+{{- with $projects.items -}}
+  {{- range . -}}
+    {{- $raw := .tag | default "" -}}
+    {{- if $raw -}}
+      {{- $slug := $raw | urlize -}}
+      {{- $label := .label | default ($slug | humanize | title) -}}
+      {{- $summary := .summary | default "" -}}
+      {{- $featured := cond (isset . "featured") (not (not .featured)) false -}}
+      {{- $result = $result | append (dict "tag" $slug "label" $label "summary" $summary "featured" $featured) -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $labels := $projects.labels | default dict -}}
+  {{- $summaries := $projects.summaries | default dict -}}
+  {{- $featuredRaw := $projects.featured | default (slice) -}}
+  {{- $featuredSlugs := slice -}}
+  {{- range $featuredRaw -}}
+    {{- $featuredSlugs = $featuredSlugs | append (. | urlize) -}}
+  {{- end -}}
+  {{- range ($projects.tags | default (slice)) -}}
+    {{- $raw := . -}}
+    {{- $slug := $raw | urlize -}}
+    {{- $label := (index $labels $raw) | default (index $labels $slug) | default ($slug | humanize | title) -}}
+    {{- $summary := (index $summaries $raw) | default (index $summaries $slug) | default "" -}}
+    {{- $featured := in $featuredSlugs $slug -}}
+    {{- $result = $result | append (dict "tag" $slug "label" $label "summary" $summary "featured" $featured) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

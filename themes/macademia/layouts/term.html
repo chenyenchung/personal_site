@@ -60,20 +60,29 @@
         {{ end }}
       {{ end }}
     {{ else }}
-      {{ $pubPages := where .Pages "Section" "publications" }}
-      {{ $otherPages := where .Pages "Section" "ne" "publications" }}
+      {{ $pubPages := slice }}
+      {{ $otherPages := slice }}
+      {{ range .Pages.ByDate.Reverse }}
+        {{ $pageConfig := partial "macademia/section-config.html" (dict "site" $.Site "section" .Section) }}
+        {{ if eq ($pageConfig.class | default "post") "publications" }}
+          {{ $pubPages = $pubPages | append . }}
+        {{ else }}
+          {{ $otherPages = $otherPages | append . }}
+        {{ end }}
+      {{ end }}
       {{ if $otherPages }}
         <div class="item-list">
-          {{ range $otherPages.ByDate.Reverse }}
+          {{ range $otherPages }}
             {{ partial "page-card.html" . }}
           {{ end }}
         </div>
       {{ end }}
       {{ if $pubPages }}
+        {{ $pubSection := (index $pubPages 0).Section }}
         <section class="related-section">
-          <h2>{{ partial "macademia/section-name.html" (dict "site" .Site "section" "publications") }}</h2>
+          <h2>{{ partial "macademia/section-name.html" (dict "site" .Site "section" $pubSection) }}</h2>
           <div class="pub-row-list">
-            {{ range $pubPages.ByDate.Reverse }}
+            {{ range $pubPages }}
               {{ partial "publication-card.html" . }}
             {{ end }}
           </div>

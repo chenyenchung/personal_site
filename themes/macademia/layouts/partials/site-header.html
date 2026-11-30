@@ -53,10 +53,12 @@
       {{ end }}
     </nav>
     {{ if ne $search.enabled false }}
-      <form class="header-search" action="{{ "/search/" | relURL }}" method="get" role="search">
-        <label class="sr-only" for="header-search-query">Search</label>
-        <input id="header-search-query" name="q" type="search" autocomplete="off" placeholder="Search" enterkeyhint="search">
-      </form>
+      {{ with $.Site.GetPage "/search" }}
+        <form class="header-search" action="{{ .RelPermalink }}" method="get" role="search">
+          <label class="sr-only" for="header-search-query">Search</label>
+          <input id="header-search-query" name="q" type="search" autocomplete="off" placeholder="Search" enterkeyhint="search">
+        </form>
+      {{ end }}
     {{ end }}
   </div>
 </header>

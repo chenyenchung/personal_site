@@ -1,3 +1,7 @@
 {{- $site := .site -}}
-{{- $projects := $site.Params.macademia.projects | default dict -}}
-{{- return ($projects.tags | default (slice)) -}}
+{{- $items := partial "macademia/project-items.html" (dict "site" $site) -}}
+{{- $tags := slice -}}
+{{- range $items -}}
+  {{- $tags = $tags | append .tag -}}
+{{- end -}}
+{{- return $tags -}}

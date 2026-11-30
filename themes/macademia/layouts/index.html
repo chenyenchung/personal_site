@@ -19,11 +19,10 @@
 
   {{ $projectSection := .Site.GetPage ($home.project_section | default "projects") }}
   {{ with $projectSection }}
-    {{ $projectConfig := $.Site.Params.macademia.projects | default dict }}
-    {{ $projects := partial "macademia/project-tags.html" (dict "site" $.Site) }}
-    {{ $featuredProjects := $projectConfig.featured | default (slice) }}
+    {{ $projectItems := partial "macademia/project-items.html" (dict "site" $.Site) }}
+    {{ $featuredProjects := where $projectItems "featured" true }}
     {{ if not $featuredProjects }}
-      {{ $featuredProjects = $projects }}
+      {{ $featuredProjects = $projectItems }}
     {{ end }}
     {{ if $featuredProjects }}
       <section class="home-section">
@@ -34,7 +33,7 @@
         ) }}
         <div class="project-grid">
           {{ range $featuredProjects }}
-            {{ partial "project-card.html" (dict "site" $.Site "tag" .) }}
+            {{ partial "project-card.html" (dict "site" $.Site "tag" .tag) }}
           {{ end }}
         </div>
       </section>

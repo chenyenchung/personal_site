@@ -4,8 +4,9 @@
 {{- $matches := slice -}}
 {{- with $page.Params.tags -}}
   {{- range . -}}
-    {{- if in $configured . -}}
-      {{- $matches = $matches | append . -}}
+    {{- $slug := . | urlize -}}
+    {{- if and (in $configured $slug) (not (in $matches $slug)) -}}
+      {{- $matches = $matches | append $slug -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

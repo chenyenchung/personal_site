@@ -23,10 +23,24 @@
     </h2>
     {{ with .Params.authors }}
       {{ $displayAuthors := . }}
-      {{ $selfAuthor := $.Site.Params.macademia.selfAuthor }}
+      {{ $macademia := $.Site.Params.macademia | default dict }}
+      {{ $rawSelf := $macademia.self_author | default $macademia.selfAuthor }}
+      {{ $selfAuthor := slice }}
+      {{ if $rawSelf }}
+        {{ if reflect.IsSlice $rawSelf }}
+          {{ $selfAuthor = $rawSelf }}
+        {{ else }}
+          {{ $selfAuthor = slice $rawSelf }}
+        {{ end }}
+      {{ end }}
+      {{ $pubConfig := $macademia.publications | default dict }}
+      {{ $maxAuthors := 5 }}
+      {{ if isset $pubConfig "max_authors" }}
+        {{ $maxAuthors = int $pubConfig.max_authors }}
+      {{ end }}
       {{ $coFirst := $.Params.cofirst | default 0 }}
-      {{ if ge (len .) 6 }}
-        {{ $displayAuthors = (first 5 .) | append "et al." }}
+      {{ if and (gt $maxAuthors 0) (gt (len .) $maxAuthors) }}
+        {{ $displayAuthors = (first $maxAuthors .) | append "et al." }}
       {{ end }}
       <p class="pub-authors" title="{{ delimit . ", " }}">
         {{- range $i, $name := $displayAuthors -}}

@@ -18,12 +18,15 @@ theme = "macademia"
 
   [params.fonts]
     body = "\"EB Garamond\", Georgia, Cambria, \"Times New Roman\", serif"
+    # Optional: defaults to `body` when `body` is set
+    # display = "..."
+    # mono = "\"IBM Plex Mono\", ui-monospace, monospace"
     google_stylesheets = [
       "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap"
     ]
 
   [params.macademia]
-    selfAuthor = ["Ada Lovelace", "A. Lovelace"]
+    self_author = ["Ada Lovelace", "A. Lovelace"]  # string or list; bolded in publication lists
 ```
 
 Run `hugo server` for local dev, `hugo --minify` for prod build.
@@ -38,7 +41,7 @@ Macademia renders a square *hanko* mark in the navbar via `partials/macademia/ha
 
 ## Section model
 
-Every top-level content section under `content/` should be declared under `[params.macademia.sections.<section>]` with a `class`. The class controls how the section list and its single pages render.
+Every top-level content section under `content/` should be declared under `[params.macademia.sections.<section>]` with a `class`. The class controls how the section list, single pages, tag pages, and search links render.
 
 | class          | List page renders                                                          | Single page renders                                          |
 | -------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
@@ -58,20 +61,6 @@ Sections not declared in config default to `class = "post"` and are **hidden fro
   class = "project-tags"
   name  = "Projects"
 
-[params.macademia.projects]
-  tags = ["project-alpha", "project-beta", "collaborations"]
-  featured = ["project-alpha", "project-beta"]
-  # Optional section display order on project tag pages:
-  # sections = ["posts", "talks", "publications"]
-
-[params.macademia.projects.labels]
-  project-alpha = "Project Alpha"
-  project-beta = "Project Beta"
-  collaborations = "Collaborations"
-
-[params.macademia.projects.summaries]
-  project-alpha = "Short description of your first research theme."
-
 [params.macademia.sections.publications]
   class = "publications"
   name  = "Publications"
@@ -80,6 +69,32 @@ Sections not declared in config default to `class = "post"` and are **hidden fro
   class = "page"
   name  = "About"
 ```
+
+### Projects (single-source list)
+
+Define each project once under `[[params.macademia.projects.items]]`. Order in the list controls display order, and tag matching is case- and slug-insensitive (`urlize`):
+
+```toml
+[[params.macademia.projects.items]]
+  tag = "project-alpha"
+  label = "Project Alpha"
+  summary = "Short description of your first research theme."
+  featured = true
+
+[[params.macademia.projects.items]]
+  tag = "project-beta"
+  label = "Project Beta"
+  summary = "Short description of your second research theme."
+  featured = true
+
+[[params.macademia.projects.items]]
+  tag = "collaborations"
+  label = "Collaborations"
+  summary = "External collaborations across fields."
+  featured = false
+```
+
+Optional: set `params.macademia.projects.sections = ["posts", "talks", "publications"]` to customize section grouping order on project tag pages (any other tagged sections append automatically).
 
 ## Homepage
 
@@ -103,7 +118,7 @@ The homepage hero pulls from `[params.macademia.home]` plus the `about` section'
   posts_count             = 4
 ```
 
-The featured-publications list filters child pages where `featured: true`. The project list shows `params.macademia.projects.featured`, falling back to all configured project tags.
+The featured-publications list filters child pages where `featured: true`. The project list shows items with `featured = true`, falling back to all configured project items.
 
 ## Profile / social links
 
@@ -135,7 +150,7 @@ date: "2025-05-01"
 summary: "2025 Example Journal"          # short label, used in card and search
 authors:
   - "First Author"
-  - "Ada Lovelace"                       # bolded automatically when listed in selfAuthor
+  - "Ada Lovelace"                       # bolded automatically when listed in self_author
   - "Last Author"
 cofirst: 2                               # optional: adds co-first superscript * to first N authors
 doi: "10.xxx/xxx"
@@ -156,7 +171,7 @@ Field semantics:
 - **`fulltext`** (preferred) / `full_text` (legacy): static asset path or external URL → "Full text ↗" pill.
 - **`behind_the_scene`** (preferred) / `bts` (legacy): posts-relative slug, absolute path, or external URL → "Behind the Scene →" pill.
 - **No DOI button**: The title is the journal link; a separate DOI button would be redundant.
-- **Author bolding**: `partials/publication-card.html` bolds any author name listed in `params.macademia.selfAuthor` with `<strong class="self-author">`.
+- **Author bolding & truncation**: `partials/publication-card.html` bolds any author name in `params.macademia.self_author` (string or list; legacy `selfAuthor` still works) and truncates lists longer than `params.macademia.publications.max_authors` (default `5`; set `0` to show all authors).
 
 ### Disabling single publication pages
 
@@ -180,12 +195,11 @@ cascade:
 
 ## Search
 
-- **Index source**: `layouts/index.json` emits `/index.json` at build time. It iterates `.Site.Pages` plus, for each allowed section, `.Site.GetPage(section).Pages` — this second pass is what catches publications when single rendering is disabled.
-- **Allowed sections**: `params.macademia.search.sections` (defaults to `["about", "posts", "projects", "awards", "talks", "publications"]`).
+- **Setup**: Add `content/search.md` with `type: search`, `url: /search/`, and `exclude_search: true`, and include `"JSON"` in `[outputs] home`. The header search box automatically appears only when `/search/` exists and `params.macademia.search.enabled` is not `false`.
+- **Indexed sections**: By default, all sections declared under `[params.macademia.sections]` are indexed automatically (no duplicate list to maintain). Set `params.macademia.search.sections` only if you want to restrict search to a subset.
 - **Per-page exclusion**: set `private: true` or `exclude_search: true` in frontmatter.
-- **Permalinks**: for unrendered publications, the search result links to `doi_url` (fallback `fulltext`, `full_text`, then RelPermalink).
-- **Client**: `static/js/search.js` fetches the index, scores by term hits in title/summary/authors/tags/body, sorts by score then date, caps at 30. UI lives at `/search/` (a `search.md` page picks up `layouts/search/single.html`).
-- **Search box visibility**: toggle with `params.macademia.search.enabled = false`.
+- **Permalinks**: for unrendered `class = "publications"` leaf pages, search results link to `doi_url` (fallback `fulltext`, `full_text`, then `RelPermalink`).
+- **Client**: `static/js/search.js` fetches `/index.json`, scores by term hits in title/summary/authors/tags/body, sorts by score then date, caps at 30.
 
 ## Tweakable knobs
 
@@ -196,12 +210,17 @@ cascade:
 [params.macademia.brand]
   monogram = "AL"                  # optional 1-2 char seal monogram (or logo = "img/logo.svg")
 
+[params.macademia.publications]
+  max_authors = 5                  # default 5; set 0 to disable "et al." truncation
+
 [params.macademia.navigation]
   hide_empty_sections = true       # (default) hide nav items whose section has 0 leaf pages
 
 [params.macademia.labels]
   slides = "Slides"                # button label on talk/post pages
 ```
+
+Responsive navbar collapsing is controlled solely by CSS (`@media (max-width: 1020px)` in `site.css` — override in `custom_css` if desired); `navigation.js` reads the button's computed visibility rather than duplicating a breakpoint.
 
 ## Layout & partial map
 
@@ -232,7 +251,8 @@ layouts/
       section-divider.html        # caps label · hairline · matcha link
       section-config.html         # lookup helper for section class/name
       section-name.html           # section display name
-      project-is-tag.html         # tests whether a tag is a configured project
+      project-items.html          # single-source normalized project item list
+      project-is-tag.html         # tests whether a tag is a configured project (urlize-normalized)
       project-label.html          # display label for a project tag
       project-summary.html        # summary for a project tag
       project-tags.html           # configured project tag list
@@ -240,7 +260,7 @@ layouts/
       project-url.html            # canonical /tags/<tag>/ URL
 ```
 
-CSS lives at `static/css/site.css` (single file, no preprocessor). Palette tokens are CSS variables on `:root` — to tweak the theme without touching template logic, override them via a `custom_css` file rather than editing `site.css`.
+CSS lives at `static/css/site.css` (single file, no preprocessor). Palette tokens are CSS variables on `:root` — override them via `custom_css` rather than editing `site.css`.
 
 ## Footer
 
@@ -255,6 +275,5 @@ copyright = "&copy; Ada Lovelace 2020 - {year}"   # {year} is replaced with the 
 ## Adding a new section
 
 1. Create `content/<section>/_index.md` (and child pages as needed).
-2. Add `[params.macademia.sections.<section>]` with the right `class` and `name`.
+2. Add `[params.macademia.sections.<section>]` with `class` and `name` (this also enables search indexing automatically).
 3. Add a `[[menu.main]]` entry pointing to `/<section>/`.
-4. (Optional) add the section to `params.macademia.search.sections` if you want it indexed.

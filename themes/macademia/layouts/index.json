@@ -1,7 +1,17 @@
 {{- $macademia := .Site.Params.macademia | default dict -}}
 {{- $search := $macademia.search | default dict -}}
-{{- $allowed := $search.sections | default (slice "about" "posts" "projects" "awards" "talks" "publications") -}}
-{{- $projectTags := partial "macademia/project-tags.html" (dict "site" .Site) -}}
+{{- $allowed := $search.sections | default (slice) -}}
+{{- if not $allowed -}}
+  {{- with $macademia.sections -}}
+    {{- range $name, $_ := . -}}
+      {{- $allowed = $allowed | append $name -}}
+    {{- end -}}
+  {{- else -}}
+    {{- range .Site.Sections -}}
+      {{- $allowed = $allowed | append .Section -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- $items := slice -}}
 {{- $seen := dict -}}
 {{- $allPages := .Site.Pages -}}
@@ -26,20 +36,17 @@
       {{- with .Params.author -}}{{- $authors = slice . -}}{{- end -}}
     {{- end -}}
     {{- $projects := slice -}}
-    {{- with $page.Params.tags -}}
-      {{- range . -}}
-        {{- if in $projectTags . -}}
-          {{- $title := partial "macademia/project-label.html" (dict "site" $.Site "tag" .) -}}
-          {{- $projects = $projects | append . | append $title -}}
-        {{- end -}}
-      {{- end -}}
+    {{- range (partial "macademia/project-tags-from-page.html" (dict "site" $.Site "page" $page)) -}}
+      {{- $title := partial "macademia/project-label.html" (dict "site" $.Site "tag" .) -}}
+      {{- $projects = $projects | append . | append $title -}}
     {{- end -}}
     {{- $summary := .Params.summary | default .Params.abstract | default .Summary -}}
     {{- $date := "" -}}
     {{- if not .Date.IsZero -}}{{- $date = .Date.Format "2006-01-02" -}}{{- end -}}
     {{- $content := delimit (slice .Plain .Params.journal .Params.journal_short .Params.doi (delimit $projects " ")) " " -}}
     {{- $permalink := .RelPermalink -}}
-    {{- if and (eq $section "publications") (eq .Kind "page") -}}
+    {{- $sectionConfig := partial "macademia/section-config.html" (dict "site" $.Site "section" $section) -}}
+    {{- if and (eq ($sectionConfig.class | default "post") "publications") (eq .Kind "page") -}}
       {{- $permalink = .Params.doi_url | default .Params.fulltext | default .Params.full_text | default .RelPermalink -}}
     {{- end -}}
     {{- $item := dict

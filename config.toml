@@ -49,7 +49,7 @@ enableRobotsTXT = true
     ]
 
   [params.macademia]
-    selfAuthor = ["Yen-Chung Chen", "Y-C. Chen"]
+    self_author = ["Yen-Chung Chen", "Y-C. Chen"]
 
   [params.macademia.home]
     eyebrow = "Developmental neurobiology / Gene Regulation / Machine Learning"
@@ -70,23 +70,26 @@ enableRobotsTXT = true
   [params.macademia.navigation]
     hide_empty_sections = true
 
-  [params.macademia.projects]
-    tags = ["visual-system-patterning", "spinal-motor-neuron-development", "collaborations"]
-    featured = ["visual-system-patterning", "spinal-motor-neuron-development"]
+  [[params.macademia.projects.items]]
+    tag = "visual-system-patterning"
+    label = "Visual System Patterning"
+    summary = "Spatial and temporal patterning mechanisms that generate neuronal diversity in the Drosophila visual system."
+    featured = true
 
-    [params.macademia.projects.labels]
-      visual-system-patterning = "Visual System Patterning"
-      spinal-motor-neuron-development = "Spinal Motor Neuron Development"
-      collaborations = "Collaborations"
+  [[params.macademia.projects.items]]
+    tag = "spinal-motor-neuron-development"
+    label = "Spinal Motor Neuron Development"
+    summary = "Development, identity, and degeneration of spinal motor neuron subtypes."
+    featured = true
 
-    [params.macademia.projects.summaries]
-      visual-system-patterning = "Spatial and temporal patterning mechanisms that generate neuronal diversity in the Drosophila visual system."
-      spinal-motor-neuron-development = "Development, identity, and degeneration of spinal motor neuron subtypes."
-      collaborations = "External collaborations using single-cell and transcriptomic analyses across tissues, species, and biological questions."
+  [[params.macademia.projects.items]]
+    tag = "collaborations"
+    label = "Collaborations"
+    summary = "External collaborations using single-cell and transcriptomic analyses across tissues, species, and biological questions."
+    featured = false
 
   [params.macademia.search]
     enabled = true
-    sections = ["about", "posts", "projects", "awards", "talks", "publications"]
     placeholder = "Search posts, publications, projects"
 
   [params.macademia.profile]
