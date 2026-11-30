@@ -62,7 +62,7 @@
             {{ if eq $childClass "publications" }}
               <div class="pub-row-list">
                 {{ range $matches.ByDate.Reverse }}
-                  {{ partial "publication-card.html" . }}
+                  {{ partial "publication-card.html" (dict "page" . "showProject" false) }}
                 {{ end }}
               </div>
             {{ else }}

@@ -8,7 +8,23 @@
       {{ end }}
     </div>
     <div class="home-hero-copy">
-      {{ with $home.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      {{ with $home.eyebrow }}
+        {{- $eyebrowItems := slice -}}
+        {{- if reflect.IsSlice . -}}
+          {{- $eyebrowItems = . -}}
+        {{- else -}}
+          {{- range (split . "/") -}}
+            {{- $part := strings.TrimSpace . -}}
+            {{- if $part -}}{{- $eyebrowItems = $eyebrowItems | append $part -}}{{- end -}}
+          {{- end -}}
+        {{- end -}}
+        <p class="eyebrow">
+          {{- range $i, $item := $eyebrowItems -}}
+            {{- if $i }} <span class="eyebrow-sep" aria-hidden="true">/</span> {{ end -}}
+            <span class="eyebrow-item">{{ $item }}</span>
+          {{- end -}}
+        </p>
+      {{ end }}
       <h1 class="home-title">{{ .Site.Title }}<span class="title-period">.</span></h1>
       {{- $summary := $.Site.Params.description -}}
       {{- with $about }}{{- with .Params.summary }}{{- $summary = . }}{{- end }}{{- end }}
@@ -50,8 +66,9 @@
           "linkLabel" ($home.publications_link_label | default "All publications")
         ) }}
         <div class="pub-row-list">
+          {{ $showPubProject := $home.publications_show_project | default false }}
           {{ range $featured }}
-            {{ partial "publication-card.html" . }}
+            {{ partial "publication-card.html" (dict "page" . "showProject" $showPubProject) }}
           {{ end }}
         </div>
       </section>
@@ -70,7 +87,7 @@
         ) }}
         <div class="item-list compact">
           {{ range $recent }}
-            {{ partial "page-card.html" . }}
+            {{ partial "page-card.html" (dict "page" . "showImage" false) }}
           {{ end }}
         </div>
       </section>

@@ -1,14 +1,25 @@
-{{ $image := .Resources.GetMatch "featured.*" }}
+{{ $page := . }}
+{{ $showImage := true }}
+{{ if reflect.IsMap . }}
+  {{ $page = .page }}
+  {{ if isset . "showImage" }}
+    {{ $showImage = .showImage }}
+  {{ end }}
+{{ end }}
+{{ $image := "" }}
+{{ if $showImage }}
+  {{ $image = $page.Resources.GetMatch "featured.*" }}
+{{ end }}
 <article class="item-card{{ if not $image }} no-image{{ end }}">
   {{ with $image }}
-    <a class="item-card-image" href="{{ $.RelPermalink }}" aria-label="{{ $.Title }}">
+    <a class="item-card-image" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}">
       <img src="{{ .RelPermalink }}" alt="">
     </a>
   {{ end }}
   <div class="item-card-body">
-    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    {{ partial "page-meta.html" . }}
-    {{ $summary := .Params.summary | default .Summary }}
+    <h2><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+    {{ partial "page-meta.html" $page }}
+    {{ $summary := $page.Params.summary | default $page.Summary }}
     {{ with $summary }}
       <p>{{ . | plainify | truncate 220 }}</p>
     {{ end }}

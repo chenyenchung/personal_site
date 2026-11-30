@@ -148,12 +148,21 @@ def build_record(source: dict, message: dict) -> dict:
     crossref_authors = [normalize_author(author) for author in message.get("author", [])]
     crossref_authors = [author for author in crossref_authors if author]
     authors = source.get("authors") or crossref_authors
+    institution = ""
+    institutions = message.get("institution") or []
+    if isinstance(institutions, list) and institutions and isinstance(institutions[0], dict):
+        institution = normalize_text(str(institutions[0].get("name") or ""))
     journal_short = source.get("journal_short") or normalize_text(
         get_first(message, "short-container-title")
     )
-    journal = source.get("journal") or normalize_text(
-        get_first(message, "container-title")
-    ) or journal_short
+    journal = (
+        source.get("journal")
+        or normalize_text(get_first(message, "container-title"))
+        or journal_short
+        or institution
+    )
+    if not journal_short and institution:
+        journal_short = institution
     doi = normalize_doi(str(source["doi"]))
 
     return {

@@ -1,37 +1,47 @@
-{{ $titleHref := .Params.doi_url }}
-{{ $venue := .Params.journal_short | default .Params.journal }}
+{{ $page := . }}
+{{ $showProject := true }}
+{{ if reflect.IsMap . }}
+  {{ $page = .page }}
+  {{ if isset . "showProject" }}
+    {{ $showProject = .showProject }}
+  {{ end }}
+{{ end }}
+{{ $titleHref := $page.Params.doi_url }}
+{{ $venue := $page.Params.journal_short | default $page.Params.journal }}
 {{ $projectLabel := "" }}
 {{ $projectURL := "" }}
-{{ with (partial "macademia/project-tags-from-page.html" (dict "site" .Site "page" .)) }}
-  {{ $key := index . 0 }}
-  {{ $projectLabel = partial "macademia/project-label.html" (dict "site" $.Site "tag" $key) }}
-  {{ $projectURL = partial "macademia/project-url.html" (dict "tag" $key) }}
+{{ if $showProject }}
+  {{ with (partial "macademia/project-tags-from-page.html" (dict "site" $page.Site "page" $page)) }}
+    {{ $key := index . 0 }}
+    {{ $projectLabel = partial "macademia/project-label.html" (dict "site" $page.Site "tag" $key) }}
+    {{ $projectURL = partial "macademia/project-url.html" (dict "tag" $key) }}
+  {{ end }}
 {{ end }}
-{{ $actions := trim (partial "publication-links.html" .) " \n\r\t" }}
+{{ $actions := trim (partial "publication-links.html" $page) " \n\r\t" }}
 <article class="publication-row{{ if not $actions }} no-actions{{ end }}">
-  {{ with .Params.year }}
+  {{ with $page.Params.year }}
     <div class="pub-year">{{ . }}</div>
   {{ else }}
-    <div class="pub-year">{{ .Date.Format "2006" }}</div>
+    <div class="pub-year">{{ $page.Date.Format "2006" }}</div>
   {{ end }}
   <div class="pub-body">
     <h2 class="pub-title">
       {{ if $titleHref }}
-        <a href="{{ $titleHref }}" target="_blank" rel="noopener">{{ .Title }}</a>
+        <a href="{{ $titleHref }}" target="_blank" rel="noopener">{{ $page.Title }}</a>
       {{ else }}
-        {{ .Title }}
+        {{ $page.Title }}
       {{ end }}
     </h2>
-    {{ with .Params.authors }}
+    {{ with $page.Params.authors }}
       {{ $displayAuthors := . }}
-      {{ $macademia := $.Site.Params.macademia | default dict }}
-      {{ $selfAuthor := partial "macademia/self-authors.html" (dict "site" $.Site) }}
+      {{ $macademia := $page.Site.Params.macademia | default dict }}
+      {{ $selfAuthor := partial "macademia/self-authors.html" (dict "site" $page.Site) }}
       {{ $pubConfig := $macademia.publications | default dict }}
       {{ $maxAuthors := 5 }}
       {{ if isset $pubConfig "max_authors" }}
         {{ $maxAuthors = int $pubConfig.max_authors }}
       {{ end }}
-      {{ $coFirst := $.Params.cofirst | default 0 }}
+      {{ $coFirst := $page.Params.cofirst | default 0 }}
       {{ if and (gt $maxAuthors 0) (gt (len .) $maxAuthors) }}
         {{ $displayAuthors = (first $maxAuthors .) | append "et al." }}
       {{ end }}
