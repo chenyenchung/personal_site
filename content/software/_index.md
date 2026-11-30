@@ -42,6 +42,6 @@ items:
       warm dark palette, tag-backed projects, client-side search, and
       DOI-synced publication lists.
     links:
-      - label: Source on GitHub
+      - label: GitHub
         url: https://github.com/chenyenchung/hugo-macademia
 ---
