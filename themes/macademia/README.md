@@ -1,6 +1,6 @@
 # Macademia
 
-A local Hugo theme for an academic portfolio site. Dark wabi-sabi tea-room palette: warm brown bg, washi-paper ink, single matcha accent, paper-grain noise overlay. EB Garamond + IBM Plex Mono.
+A standalone Hugo theme for an academic portfolio site. Dark wabi-sabi tea-room palette: warm brown bg, washi-paper ink, single matcha accent, cinnabar seal highlight, and paper-grain noise overlay. EB Garamond + IBM Plex Mono.
 
 Requires Hugo `>= 0.160.1` (extended).
 
@@ -12,7 +12,7 @@ In `config.toml`:
 theme = "macademia"
 
 [params]
-  description = "..."
+  description = "Short site description."
   date_format = "2006-01-02"
   avatar = "img/avatar.jpg"
 
@@ -21,19 +21,30 @@ theme = "macademia"
     google_stylesheets = [
       "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap"
     ]
+
+  [params.macademia]
+    selfAuthor = ["Ada Lovelace", "A. Lovelace"]
 ```
 
 Run `hugo server` for local dev, `hugo --minify` for prod build.
 
+## Brand mark & favicon
+
+Macademia renders a square *hanko* mark in the navbar via `partials/macademia/hanko.html` and links `/favicon.svg` in `<head>`. You can customize it in three ways:
+
+1. **Monogram via config**: set `params.macademia.brand.monogram = "AL"` to render a 1–2 character monogram inside the default hanko frame.
+2. **Custom image via config**: set `params.macademia.brand.logo = "img/logo.svg"` (path under your site's `static/`).
+3. **Custom inline SVG override**: place your own `layouts/partials/macademia/hanko.html` and `static/favicon.svg` in your site root to override the theme defaults cleanly.
+
 ## Section model
 
-Every top-level content section under `content/` must be declared under `[params.macademia.sections.<section>]` with a `class`. The class controls how the section list and its single pages render.
+Every top-level content section under `content/` should be declared under `[params.macademia.sections.<section>]` with a `class`. The class controls how the section list and its single pages render.
 
 | class          | List page renders                                                          | Single page renders                                          |
 | -------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | `post`         | Magazine list of `page-card` items (date · author · tags)                  | Prose article with `page-meta` + featured image              |
 | `publications` | Compact `publication-row` list (year · title · authors · venue · actions)  | (typically disabled — see *Disabling single pages* below)    |
-| `project-tags` | Project grid built from configured tags; cards link to canonical tag pages  | Not used for leaf pages                                      |
+| `project-tags` | Project grid built from configured tags; cards link to canonical tag pages | Not used for leaf pages                                      |
 | `page`         | Just the prose; no child enumeration                                       | Standard prose article                                       |
 
 Sections not declared in config default to `class = "post"` and are **hidden from the nav if they have no child pages** (controlled by `params.macademia.navigation.hide_empty_sections`, default `true`). Always declare a section's class — even `class = "page"` — if you want it in the nav without children.
@@ -48,16 +59,18 @@ Sections not declared in config default to `class = "post"` and are **hidden fro
   name  = "Projects"
 
 [params.macademia.projects]
-  tags = ["visual-system-patterning", "spinal-motor-neuron-development", "collaborations"]
-  featured = ["visual-system-patterning", "spinal-motor-neuron-development"]
+  tags = ["project-alpha", "project-beta", "collaborations"]
+  featured = ["project-alpha", "project-beta"]
+  # Optional section display order on project tag pages:
+  # sections = ["posts", "talks", "publications"]
 
 [params.macademia.projects.labels]
-  visual-system-patterning = "Visual System Patterning"
-  spinal-motor-neuron-development = "Spinal Motor Neuron Development"
+  project-alpha = "Project Alpha"
+  project-beta = "Project Beta"
   collaborations = "Collaborations"
 
 [params.macademia.projects.summaries]
-  visual-system-patterning = "Spatial and temporal patterning mechanisms..."
+  project-alpha = "Short description of your first research theme."
 
 [params.macademia.sections.publications]
   class = "publications"
@@ -74,20 +87,20 @@ The homepage hero pulls from `[params.macademia.home]` plus the `about` section'
 
 ```toml
 [params.macademia.home]
-  eyebrow                = "Developmental biology / Neurobiology / ..."
-  avatar_alt             = "Portrait of Yen-Chung Chen"
-  summary_section        = "about"          # page whose .Params.summary fills the hero copy
-  publications_section   = "publications"
-  publications_title     = "Featured Publications"
-  publications_link_label= "All publications"
-  publications_count     = 4
-  project_section        = "projects"
-  project_title          = "Projects"
-  project_link_label     = "All projects"
-  posts_section          = "posts"
-  posts_title            = "Recent Posts"
-  posts_link_label       = "All posts"
-  posts_count            = 4
+  eyebrow                 = "Field One / Field Two / Field Three"
+  avatar_alt              = "Portrait of Ada Lovelace"
+  summary_section         = "about"          # page whose .Params.summary fills the hero copy
+  publications_section    = "publications"
+  publications_title      = "Featured Publications"
+  publications_link_label = "All publications"
+  publications_count      = 4
+  project_section         = "projects"
+  project_title           = "Projects"
+  project_link_label      = "All projects"
+  posts_section           = "posts"
+  posts_title             = "Recent Posts"
+  posts_link_label        = "All posts"
+  posts_count             = 4
 ```
 
 The featured-publications list filters child pages where `featured: true`. The project list shows `params.macademia.projects.featured`, falling back to all configured project tags.
@@ -98,11 +111,11 @@ Render via `partial "profile-links.html"`. Configure under `[[params.macademia.p
 
 ```toml
 [[params.macademia.profile.links]]
-  key    = "github"
-  icon   = "github"               # matches an SVG in profile-icon.html
-  name   = "GitHub"
-  handle = "chenyenchung"
-  url    = "https://github.com/chenyenchung"
+  key     = "github"
+  icon    = "github"               # matches an SVG in profile-icon.html
+  name    = "GitHub"
+  handle  = "adalovelace"
+  url     = "https://github.com/adalovelace"
   enabled = true
 ```
 
@@ -117,22 +130,23 @@ Frontmatter (`content/publications/<slug>/index.md`):
 ```yaml
 ---
 title: "Paper title"
-slug: "2024_dm"
-date: "2024-05-01"
-summary: "2024 Developmental Cell"     # short label, used in card and search
+slug: "2025_example_paper"
+date: "2025-05-01"
+summary: "2025 Example Journal"          # short label, used in card and search
 authors:
   - "First Author"
-  - "Yen-Chung Chen"                    # bolded automatically wherever it appears
+  - "Ada Lovelace"                       # bolded automatically when listed in selfAuthor
   - "Last Author"
+cofirst: 2                               # optional: adds co-first superscript * to first N authors
 doi: "10.xxx/xxx"
-doi_url: "https://doi.org/10.xxx/xxx"   # required: title links here (resolves to journal)
-journal: "Developmental Cell"
-journal_short: "Dev Cell"               # preferred for the row meta line
-year: 2024
+doi_url: "https://doi.org/10.xxx/xxx"    # required: title links here (resolves to journal)
+journal: "Example Journal"
+journal_short: "Ex J"                    # preferred for the row meta line
+year: 2025
 tags:                                    # ordinary tags; configured project tags render as projects
-  - "visual-system-patterning"
+  - "project-alpha"
 featured: true                           # controls homepage featured list
-fulltext: "/publications/2024_dm.pdf"    # optional → "Full text ↗" pill
+fulltext: "/publications/example.pdf"    # optional → "Full text ↗" pill
 behind_the_scene: "post-slug"            # optional → "Behind the Scene →" pill
 ---
 ```
@@ -140,7 +154,7 @@ behind_the_scene: "post-slug"            # optional → "Behind the Scene →" p
 Field semantics:
 - **Title link**: always external. Uses `doi_url`. If absent, the title renders unlinked.
 - **`fulltext`** (preferred) / `full_text` (legacy): static asset path or external URL → "Full text ↗" pill.
-- **`behind_the_scene`** (preferred) / `bts` (legacy): `posts/`-relative slug, absolute path, or external URL → "Behind the Scene →" pill.
+- **`behind_the_scene`** (preferred) / `bts` (legacy): posts-relative slug, absolute path, or external URL → "Behind the Scene →" pill.
 - **No DOI button**: The title is the journal link; a separate DOI button would be redundant.
 - **Author bolding**: `partials/publication-card.html` bolds any author name listed in `params.macademia.selfAuthor` with `<strong class="self-author">`.
 
@@ -179,6 +193,9 @@ cascade:
 [params.macademia.theme]
   custom_css = ["css/extra.css"]   # extra stylesheets layered after site.css
 
+[params.macademia.brand]
+  monogram = "AL"                  # optional 1-2 char seal monogram (or logo = "img/logo.svg")
+
 [params.macademia.navigation]
   hide_empty_sections = true       # (default) hide nav items whose section has 0 leaf pages
 
@@ -210,17 +227,17 @@ layouts/
     publication-links.html # Full text + Behind the Scene pills
     project-card.html      # project cards for configured project tags
     macademia/
-      brush.html             # matcha brushstroke SVG
-      hanko.html             # square-seal mark used in nav
-      section-divider.html   # caps label · hairline · matcha link
-      section-config.html    # lookup helper for section class/name
-      section-name.html      # section display name
-      project-is-tag.html        # tests whether a tag is a configured project
-      project-label.html         # display label for a project tag
-      project-summary.html       # summary for a project tag
-      project-tags.html          # configured project tag list
+      brush.html                  # matcha brushstroke SVG
+      hanko.html                  # default square-seal mark (override in site layouts/ if desired)
+      section-divider.html        # caps label · hairline · matcha link
+      section-config.html         # lookup helper for section class/name
+      section-name.html           # section display name
+      project-is-tag.html         # tests whether a tag is a configured project
+      project-label.html          # display label for a project tag
+      project-summary.html        # summary for a project tag
+      project-tags.html           # configured project tag list
       project-tags-from-page.html # configured project tags present on a page
-      project-url.html           # canonical /tags/<tag>/ URL
+      project-url.html            # canonical /tags/<tag>/ URL
 ```
 
 CSS lives at `static/css/site.css` (single file, no preprocessor). Palette tokens are CSS variables on `:root` — to tweak the theme without touching template logic, override them via a `custom_css` file rather than editing `site.css`.
@@ -228,7 +245,7 @@ CSS lives at `static/css/site.css` (single file, no preprocessor). Palette token
 ## Footer
 
 ```toml
-copyright = "&copy; Yen-Chung Chen 2015 - {year}"   # {year} is replaced with the build year
+copyright = "&copy; Ada Lovelace 2020 - {year}"   # {year} is replaced with the build year
 
 [[params.macademia.footer.links]]
   name = "Privacy"

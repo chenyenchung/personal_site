@@ -1,7 +1,9 @@
 <header class="site-header">
   {{ $macademia := .Site.Params.macademia | default dict }}
+  {{ $home := $macademia.home | default dict }}
   {{ $search := $macademia.search | default dict }}
   {{ $navigation := $macademia.navigation | default dict }}
+  {{ $projectSectionURL := printf "/%s/" ($home.project_section | default "projects") }}
   <div class="site-header-bar">
     <a class="site-title" href="{{ "/" | relURL }}" aria-label="{{ .Site.Title }} home">
       {{ partial "macademia/hanko.html" (dict "size" 32) }}
@@ -43,7 +45,7 @@
         {{ if and (not $active) (ne .URL "/") (hasPrefix $current $url) }}
           {{ $active = true }}
         {{ end }}
-        {{ if and (not $active) $isProjectTerm (eq .URL "/projects/") }}
+        {{ if and (not $active) $isProjectTerm (eq .URL $projectSectionURL) }}
           {{ $active = true }}
         {{ end }}
         <a class="nav-link{{ if $active }} is-active{{ end }}" href="{{ $url }}">{{ .Name }}</a>

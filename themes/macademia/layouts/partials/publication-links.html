@@ -1,3 +1,5 @@
+{{ $home := .Site.Params.macademia.home | default dict }}
+{{ $postsSection := $home.posts_section | default "posts" }}
 {{ $fullText := .Params.fulltext | default .Params.full_text }}
 {{ $btsRaw := .Params.behind_the_scene | default .Params.bts }}
 {{ $btsURL := "" }}
@@ -6,10 +8,10 @@
   {{ if or (hasPrefix $val "http://") (hasPrefix $val "https://") (hasPrefix $val "/") }}
     {{ $btsURL = $val }}
   {{ else }}
-    {{ with $.Site.GetPage (printf "posts/%s" $val) }}
+    {{ with $.Site.GetPage (printf "%s/%s" $postsSection $val) }}
       {{ $btsURL = .RelPermalink }}
     {{ else }}
-      {{ $btsURL = (printf "/posts/%s/" $val) | relURL }}
+      {{ $btsURL = (printf "/%s/%s/" $postsSection $val) | relURL }}
     {{ end }}
   {{ end }}
 {{ end }}

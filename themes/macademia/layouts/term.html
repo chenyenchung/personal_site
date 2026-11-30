@@ -22,7 +22,20 @@
     </header>
     {{ if $isProject }}
       {{ $pages := .Pages }}
-      {{ range (slice "posts" "talks" "publications") }}
+      {{ $projects := .Site.Params.macademia.projects | default dict }}
+      {{ $orderedSections := $projects.sections | default (slice "posts" "talks" "publications") }}
+      {{ $sections := slice }}
+      {{ range $orderedSections }}
+        {{ if not (in $sections .) }}
+          {{ $sections = $sections | append . }}
+        {{ end }}
+      {{ end }}
+      {{ range $pages }}
+        {{ if and .Section (not (in $sections .Section)) }}
+          {{ $sections = $sections | append .Section }}
+        {{ end }}
+      {{ end }}
+      {{ range $sections }}
         {{ $section := . }}
         {{ $matches := where $pages "Section" $section }}
         {{ if $matches }}
