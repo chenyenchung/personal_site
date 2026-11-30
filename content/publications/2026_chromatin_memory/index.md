@@ -19,5 +19,4 @@ year: 2026
 tags:
   - "visual-system-patterning"
 featured: true
-code: "https://github.com/chenyenchung/scbamop"
 ---
