@@ -177,6 +177,7 @@ def build_record(source: dict, message: dict) -> dict:
         "year": year,
         "tags": source.get("tags", []),
         "featured": bool(source.get("featured", False)),
+        "featured_weight": int(source["featured_weight"]) if source.get("featured_weight") else None,
         "pdf": source.get("pdf", ""),
         "full_text": source.get("full_text", ""),
         "preprint": source.get("preprint", ""),
@@ -201,6 +202,7 @@ def build_record_from_cache(source: dict, cached: dict) -> dict:
         "year": cached.get("year"),
         "tags": cached.get("tags", []),
         "featured": bool(cached.get("featured", False)),
+        "featured_weight": int(cached["featured_weight"]) if cached.get("featured_weight") else None,
         "pdf": cached.get("pdf", ""),
         "full_text": cached.get("full_text", ""),
         "preprint": cached.get("preprint", ""),
@@ -213,6 +215,8 @@ def build_record_from_cache(source: dict, cached: dict) -> dict:
             record[key] = source[key]
     if "featured" in source:
         record["featured"] = bool(source["featured"])
+    if source.get("featured_weight"):
+        record["featured_weight"] = int(source["featured_weight"])
     if "cofirst" in source:
         record["cofirst"] = source["cofirst"]
     return record
@@ -257,6 +261,7 @@ def front_matter(record: dict) -> str:
         ("year", record.get("year")),
         ("tags", record.get("tags")),
         ("featured", record.get("featured", False)),
+        ("featured_weight", record.get("featured_weight")),
         ("pdf", record.get("pdf")),
         ("full_text", record.get("full_text")),
         ("preprint", record.get("preprint")),

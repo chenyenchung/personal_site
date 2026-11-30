@@ -17,6 +17,7 @@
   tags:
     - visual-system-patterning
   featured: true
+  featured_weight: 1
 
 - slug: 2026_regulatory_logic
   label: Regulatory logic of neuronal differentiation in the Drosophila visual system
@@ -54,6 +55,7 @@
     - visual-system-patterning
   cofirst: 2
   featured: true
+  featured_weight: 2
 
 - slug: 2026_patterning_selector
   label: A model of how spatial, temporal, and Notch cues instruct selector expression

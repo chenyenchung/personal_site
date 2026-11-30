@@ -19,4 +19,5 @@ year: 2026
 tags:
   - "visual-system-patterning"
 featured: true
+featured_weight: 1
 ---
