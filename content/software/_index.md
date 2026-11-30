@@ -1,6 +1,5 @@
 ---
 title: Software
-summary: Computational tools, packages, and reusable resources.
 items:
   - name: scMarco
     kind: R Package / Web App

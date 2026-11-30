@@ -1,5 +1,5 @@
 ---
 title: Posts
-summary: Notes on computational biology, software, data analysis, and research.
+summary: "Random thoughts; some grew into analyses."
 ---
 

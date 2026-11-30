@@ -1,6 +1,6 @@
 ---
 title: Publications
-summary: Papers and preprints, most recent first.
+summary: "Most recent first. * co-first author."
 cascade:
   - target:
       kind: page

@@ -1,6 +1,5 @@
 ---
 title: Awards
-summary: Selected awards, fellowships, grants, and teaching recognition.
 ---
 
 - **2024** — **The Charlotte A. Pann Memorial Research Award**, Department of Biology, New York University
