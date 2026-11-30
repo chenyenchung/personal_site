@@ -18,7 +18,7 @@ items:
       - label: PNAS 2023 Paper
         url: https://doi.org/10.1073/pnas.2307451120
       - label: DROS25 Talk
-        url: /talks/actionable-navigation-of-diversity/
+        url: /talks/navigating-cellular-diversity-with-actionable-clusters/
       - label: 2023 Slides
         url: /slides/20230810_marker_combo/slidedeck.html
 

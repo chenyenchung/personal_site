@@ -25,15 +25,7 @@
     {{ with .Params.authors }}
       {{ $displayAuthors := . }}
       {{ $macademia := $.Site.Params.macademia | default dict }}
-      {{ $rawSelf := $macademia.self_author | default $macademia.selfAuthor }}
-      {{ $selfAuthor := slice }}
-      {{ if $rawSelf }}
-        {{ if reflect.IsSlice $rawSelf }}
-          {{ $selfAuthor = $rawSelf }}
-        {{ else }}
-          {{ $selfAuthor = slice $rawSelf }}
-        {{ end }}
-      {{ end }}
+      {{ $selfAuthor := partial "macademia/self-authors.html" (dict "site" $.Site) }}
       {{ $pubConfig := $macademia.publications | default dict }}
       {{ $maxAuthors := 5 }}
       {{ if isset $pubConfig "max_authors" }}

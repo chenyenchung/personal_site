@@ -1,15 +1,35 @@
-{{ $authors := .Params.authors }}
-{{ if not $authors }}
-  {{ with .Params.author }}{{ $authors = slice . }}{{ end }}
+{{ $rawAuthors := .Params.authors }}
+{{ if not $rawAuthors }}
+  {{ with .Params.author }}{{ $rawAuthors = slice . }}{{ end }}
+{{ else if not (reflect.IsSlice $rawAuthors) }}
+  {{ $rawAuthors = slice $rawAuthors }}
+{{ end }}
+{{ $macademia := .Site.Params.macademia | default dict }}
+{{ $showSelf := $macademia.show_self_author | default false }}
+{{ $ownerNames := partial "macademia/self-authors.html" (dict "site" .Site) }}
+{{ if and .Site.Title (not (in $ownerNames .Site.Title)) }}
+  {{ $ownerNames = $ownerNames | append .Site.Title }}
+{{ end }}
+{{ $showAuthors := false }}
+{{ if $rawAuthors }}
+  {{ if $showSelf }}
+    {{ $showAuthors = true }}
+  {{ else }}
+    {{ range $rawAuthors }}
+      {{ if not (in $ownerNames .) }}
+        {{ $showAuthors = true }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
 {{ end }}
 {{ $hasDate := not .Date.IsZero }}
-{{ if or $hasDate $authors .Params.tags }}
+{{ if or $hasDate $showAuthors .Params.tags }}
   <div class="page-meta">
     {{ if $hasDate }}
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (.Site.Params.date_format | default "2006-01-02") }}</time>
     {{ end }}
-    {{ with $authors }}
-      <span>{{ delimit . ", " }}</span>
+    {{ if $showAuthors }}
+      <span>{{ delimit $rawAuthors ", " }}</span>
     {{ end }}
     {{ with .Params.tags }}
       <span class="meta-tags">

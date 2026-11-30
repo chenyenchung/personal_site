@@ -26,7 +26,8 @@ theme = "macademia"
     ]
 
   [params.macademia]
-    self_author = ["Ada Lovelace", "A. Lovelace"]  # string or list; bolded in publication lists
+    self_author = ["Ada Lovelace", "A. Lovelace"]  # bolded in publications; hidden on solo posts/talks
+    # show_self_author = true                      # set true to also show owner name on solo posts/talks
 ```
 
 Run `hugo server` for local dev, `hugo --minify` for prod build.
@@ -276,6 +277,7 @@ layouts/
       section-divider.html        # caps label · hairline · matcha link
       section-config.html         # lookup helper for section class/name
       section-name.html           # section display name
+      self-authors.html           # normalized site-owner author list
       project-items.html          # single-source normalized project item list
       project-is-tag.html         # tests whether a tag is a configured project (urlize-normalized)
       project-label.html          # display label for a project tag

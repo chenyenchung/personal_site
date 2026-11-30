@@ -1,0 +1,12 @@
+{{- $site := .site -}}
+{{- $macademia := $site.Params.macademia | default dict -}}
+{{- $raw := $macademia.self_author | default $macademia.selfAuthor -}}
+{{- $names := slice -}}
+{{- if $raw -}}
+  {{- if reflect.IsSlice $raw -}}
+    {{- $names = $raw -}}
+  {{- else -}}
+    {{- $names = slice $raw -}}
+  {{- end -}}
+{{- end -}}
+{{- return $names -}}
