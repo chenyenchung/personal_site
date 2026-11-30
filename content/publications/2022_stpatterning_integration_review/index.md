@@ -13,5 +13,5 @@ journal_short: "Front. Neurosci."
 year: 2022
 tags:
   - "visual-system-patterning"
-featured: true
+featured: false
 ---

@@ -62,7 +62,7 @@
   doi: 10.1038/s41593-026-02256-6
   tags:
     - visual-system-patterning
-  featured: true
+  featured: false
 
 - slug: 2025_mosquito_atlas
   label: A single-nucleus transcriptomic atlas of the adult Aedes aegypti mosquito
@@ -90,7 +90,7 @@
   doi: 10.1016/j.devcel.2024.03.004
   tags:
     - visual-system-patterning
-  featured: true
+  featured: false
 
 - slug: 2023_split_G4
   label: Predictive cell-type-specific split-GAL4 reagents
@@ -147,7 +147,7 @@
   doi: 10.3389/fnins.2022.854422
   tags:
     - visual-system-patterning
-  featured: true
+  featured: false
 
 - slug: 2021_scdev_opticlobe
   label: Visual system developmental atlas in Drosophila melanogaster
