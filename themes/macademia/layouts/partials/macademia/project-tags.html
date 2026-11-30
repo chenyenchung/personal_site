@@ -1,7 +1,0 @@
-{{- $site := .site -}}
-{{- $items := partial "macademia/project-items.html" (dict "site" $site) -}}
-{{- $tags := slice -}}
-{{- range $items -}}
-  {{- $tags = $tags | append .tag -}}
-{{- end -}}
-{{- return $tags -}}

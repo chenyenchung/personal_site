@@ -1,4 +1,0 @@
-{{- $site := .site -}}
-{{- $tag := .tag | urlize -}}
-{{- $tags := partial "macademia/project-tags.html" (dict "site" $site) -}}
-{{- return (in $tags $tag) -}}

@@ -30,5 +30,5 @@ items:
       DOI-synced publication lists.
     links:
       - label: Source on GitHub
-        url: https://github.com/chenyenchung/personal_site
+        url: https://github.com/chenyenchung/hugo-macademia
 ---
