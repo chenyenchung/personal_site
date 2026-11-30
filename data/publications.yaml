@@ -1,5 +1,5 @@
 # label is local-only for editing this file; rendered publication metadata comes from DOI sync.
-# Optional bts links to a behind-the-scenes post. Use a post slug, site path, or external URL.
+# Optional action links: pdf, full_text, preprint, code, data, bts (behind-the-scenes post slug, site path, or URL).
 - slug: 2026_temporal_flyem
   label: Temporal and Notch patterning determines innervation depth in the visual system
   doi: 10.1101/2025.01.06.631439

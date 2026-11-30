@@ -1,6 +1,10 @@
 {{ $home := .Site.Params.macademia.home | default dict }}
 {{ $postsSection := $home.posts_section | default "posts" }}
 {{ $fullText := .Params.fulltext | default .Params.full_text }}
+{{ $pdf := .Params.pdf }}
+{{ $preprint := .Params.preprint }}
+{{ $code := .Params.code }}
+{{ $data := .Params.data }}
 {{ $btsRaw := .Params.behind_the_scene | default .Params.bts }}
 {{ $btsURL := "" }}
 {{ with $btsRaw }}
@@ -15,10 +19,22 @@
     {{ end }}
   {{ end }}
 {{ end }}
-{{ if or $fullText $btsURL }}
+{{ if or $fullText $pdf $preprint $code $data $btsURL }}
   <div class="link-row">
+    {{ with $pdf }}
+      <a class="link-pill primary" href="{{ . | relURL }}" target="_blank" rel="noopener">PDF <span class="pill-arrow" aria-hidden="true">↗</span></a>
+    {{ end }}
     {{ with $fullText }}
       <a class="link-pill primary" href="{{ . | relURL }}" target="_blank" rel="noopener">Full text <span class="pill-arrow" aria-hidden="true">↗</span></a>
+    {{ end }}
+    {{ with $preprint }}
+      <a class="link-pill ghost" href="{{ . | relURL }}" target="_blank" rel="noopener">Preprint <span class="pill-arrow" aria-hidden="true">↗</span></a>
+    {{ end }}
+    {{ with $code }}
+      <a class="link-pill ghost" href="{{ . | relURL }}" target="_blank" rel="noopener">Code <span class="pill-arrow" aria-hidden="true">↗</span></a>
+    {{ end }}
+    {{ with $data }}
+      <a class="link-pill ghost" href="{{ . | relURL }}" target="_blank" rel="noopener">Data <span class="pill-arrow" aria-hidden="true">↗</span></a>
     {{ end }}
     {{ with $btsURL }}
       <a class="link-pill ghost" href="{{ . }}">Behind the Scene <span class="pill-arrow" aria-hidden="true">→</span></a>

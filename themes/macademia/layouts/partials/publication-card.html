@@ -7,7 +7,8 @@
   {{ $projectLabel = partial "macademia/project-label.html" (dict "site" $.Site "tag" $key) }}
   {{ $projectURL = partial "macademia/project-url.html" (dict "tag" $key) }}
 {{ end }}
-<article class="publication-row">
+{{ $actions := trim (partial "publication-links.html" .) " \n\r\t" }}
+<article class="publication-row{{ if not $actions }} no-actions{{ end }}">
   {{ with .Params.year }}
     <div class="pub-year">{{ . }}</div>
   {{ else }}
@@ -68,7 +69,9 @@
       </p>
     {{ end }}
   </div>
-  <div class="pub-actions">
-    {{ partial "publication-links.html" . }}
-  </div>
+  {{ with $actions }}
+    <div class="pub-actions">
+      {{ . | safeHTML }}
+    </div>
+  {{ end }}
 </article>

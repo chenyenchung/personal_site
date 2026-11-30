@@ -38,7 +38,7 @@ enableRobotsTXT = true
   anchor = "smart"
 
 [params]
-  description = "Developmental biology, neurobiology, and bioinformatics."
+  description = "Developmental neurobiology, gene regulation, and machine learning."
   date_format = "2006-01-02"
   avatar = "img/avatar.jpg"
 
@@ -52,7 +52,7 @@ enableRobotsTXT = true
     self_author = ["Yen-Chung Chen", "Y-C. Chen"]
 
   [params.macademia.home]
-    eyebrow = "Developmental neurobiology / Gene Regulation / Machine Learning"
+    eyebrow = "Developmental Neurobiology / Gene Regulation / Machine Learning"
     avatar_alt = "Portrait of Yen-Chung Chen"
     summary_section = "about"
     publications_section = "publications"
@@ -112,6 +112,14 @@ enableRobotsTXT = true
     enabled = true
 
   [[params.macademia.profile.links]]
+    key = "orcid"
+    icon = "orcid"
+    name = "ORCID"
+    handle = "0000-0002-8529-1251"
+    url = "https://orcid.org/0000-0002-8529-1251"
+    enabled = true
+
+  [[params.macademia.profile.links]]
     key = "github"
     icon = "github"
     name = "GitHub"
@@ -125,30 +133,6 @@ enableRobotsTXT = true
     name = "Bluesky"
     handle = "ycchentw.bsky.social"
     url = "https://bsky.app/profile/ycchentw.bsky.social"
-    enabled = true
-
-  [[params.macademia.profile.links]]
-    key = "twitter"
-    icon = "twitter"
-    name = "Twitter"
-    handle = "ycchen_tw"
-    url = "https://twitter.com/ycchen_tw"
-    enabled = true
-
-  [[params.macademia.profile.links]]
-    key = "mastodon"
-    icon = "mastodon"
-    name = "Mastodon"
-    handle = "ycchen_tw@drosophila.social"
-    url = "https://drosophila.social/@ycchen_tw"
-    enabled = true
-
-  [[params.macademia.profile.links]]
-    key = "orcid"
-    icon = "orcid"
-    name = "ORCID"
-    handle = "0000-0002-8529-1251"
-    url = "https://orcid.org/0000-0002-8529-1251"
     enabled = true
 
   [params.macademia.theme]
@@ -176,6 +160,10 @@ enableRobotsTXT = true
   [params.macademia.sections.projects]
     class = "project-tags"
     name = "Projects"
+
+  [params.macademia.sections.software]
+    class = "resources"
+    name = "Software"
 
   [params.macademia.sections.publications]
     class = "publications"
@@ -208,6 +196,11 @@ enableRobotsTXT = true
   name = "Projects"
   url = "/projects/"
   weight = 40
+
+[[menu.main]]
+  name = "Software"
+  url = "/software/"
+  weight = 45
 
 [[menu.main]]
   name = "Awards"

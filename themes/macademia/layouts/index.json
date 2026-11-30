@@ -43,7 +43,13 @@
     {{- $summary := .Params.summary | default .Params.abstract | default .Summary -}}
     {{- $date := "" -}}
     {{- if not .Date.IsZero -}}{{- $date = .Date.Format "2006-01-02" -}}{{- end -}}
-    {{- $content := delimit (slice .Plain .Params.journal .Params.journal_short .Params.doi (delimit $projects " ")) " " -}}
+    {{- $resourceText := slice -}}
+    {{- range (.Params.items | default (slice)) -}}
+      {{- with .name -}}{{- $resourceText = $resourceText | append . -}}{{- end -}}
+      {{- with .kind -}}{{- $resourceText = $resourceText | append . -}}{{- end -}}
+      {{- with .summary -}}{{- $resourceText = $resourceText | append . -}}{{- end -}}
+    {{- end -}}
+    {{- $content := delimit (slice .Plain .Params.journal .Params.journal_short .Params.doi (delimit $projects " ") (delimit $resourceText " ")) " " -}}
     {{- $permalink := .RelPermalink -}}
     {{- $sectionConfig := partial "macademia/section-config.html" (dict "site" $.Site "section" $section) -}}
     {{- if and (eq ($sectionConfig.class | default "post") "publications") (eq .Kind "page") -}}

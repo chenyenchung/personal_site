@@ -496,6 +496,10 @@ img {
   align-items: flex-start;
 }
 
+.publication-row.no-actions {
+  grid-template-columns: 54px minmax(0, 1fr);
+}
+
 .publication-row:last-child {
   border-bottom: 1px solid var(--rule);
 }
@@ -809,6 +813,68 @@ img {
 a.badge:hover {
   color: var(--matcha);
   border-color: var(--matcha-soft);
+}
+
+/* ── Resource / software list ──────────────────────────────────────── */
+.resource-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.resource-card {
+  padding: 1.35rem 1.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--bg-lift);
+}
+
+.resource-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.resource-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+.resource-card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.resource-card h2 a:hover {
+  color: var(--matcha);
+}
+
+.resource-kind {
+  color: var(--matcha);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.resource-summary {
+  margin: 0.65rem 0 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.62;
+}
+
+.resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
 }
 
 /* ── Project grid (home + projects list) ────────────────────────────── */
@@ -1151,7 +1217,7 @@ a.badge:hover {
 }
 
 /* ── Responsive ─────────────────────────────────────────────────────── */
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   .site-header {
     align-items: flex-start;
     flex-direction: column;

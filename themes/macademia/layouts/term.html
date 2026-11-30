@@ -20,6 +20,22 @@
       {{ end }}
       {{ partial "macademia/brush.html" (dict "width" 120) }}
     </header>
+    {{ with .Resources.GetMatch "featured.*" }}
+      <figure class="page-featured-image">
+        <img src="{{ .RelPermalink }}" alt="{{ $.Params.image_alt | default "" }}">
+        {{ with $.Params.image_caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+      </figure>
+    {{ else }}
+      {{ with .Params.image }}
+        <figure class="page-featured-image">
+          <img src="{{ . | relURL }}" alt="{{ $.Params.image_alt | default "" }}">
+          {{ with $.Params.image_caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+        </figure>
+      {{ end }}
+    {{ end }}
+    {{ with .Content }}
+      <div class="prose">{{ . }}</div>
+    {{ end }}
     {{ if $isProject }}
       {{ $pages := .Pages }}
       {{ $projects := .Site.Params.macademia.projects | default dict }}

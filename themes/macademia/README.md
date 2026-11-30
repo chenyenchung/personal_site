@@ -48,6 +48,7 @@ Every top-level content section under `content/` should be declared under `[para
 | `post`         | Magazine list of `page-card` items (date · author · tags)                  | Prose article with `page-meta` + featured image              |
 | `publications` | Compact `publication-row` list (year · title · authors · venue · actions)  | (typically disabled — see *Disabling single pages* below)    |
 | `project-tags` | Project grid built from configured tags; cards link to canonical tag pages | Not used for leaf pages                                      |
+| `resources`    | Structured card list of software/tools/resources from frontmatter `items`  | Not used for leaf pages                                      |
 | `page`         | Just the prose; no child enumeration                                       | Standard prose article                                       |
 
 Sections not declared in config default to `class = "post"` and are **hidden from the nav if they have no child pages** (controlled by `params.macademia.navigation.hide_empty_sections`, default `true`). Always declare a section's class — even `class = "page"` — if you want it in the nav without children.
@@ -95,6 +96,28 @@ Define each project once under `[[params.macademia.projects.items]]`. Order in t
 ```
 
 Optional: set `params.macademia.projects.sections = ["posts", "talks", "publications"]` to customize section grouping order on project tag pages (any other tagged sections append automatically).
+
+To add a rich write-up and optional figure above the linked papers/posts on any project tag page, create `content/tags/<tag>/_index.md` (with an optional bundled `featured.png`/`featured.jpg` plus `image_alt` / `image_caption` frontmatter).
+
+### Software / Resources sections
+
+Declare a section with `class = "resources"` and list items in its `_index.md` frontmatter:
+
+```yaml
+---
+title: Software
+summary: Packages, web apps, and reusable tools.
+items:
+  - name: Tool Name
+    kind: R Package / Web App
+    summary: Short description of what the tool does.
+    links:
+      - label: GitHub
+        url: https://github.com/adalovelace/tool
+      - label: Paper
+        url: https://doi.org/10.xxx/xxx
+---
+```
 
 ## Homepage
 
@@ -161,15 +184,17 @@ year: 2025
 tags:                                    # ordinary tags; configured project tags render as projects
   - "project-alpha"
 featured: true                           # controls homepage featured list
-fulltext: "/publications/example.pdf"    # optional → "Full text ↗" pill
+pdf: "/publications/example.pdf"         # optional → "PDF ↗" pill
+preprint: "https://doi.org/..."          # optional → "Preprint ↗" pill
+code: "https://github.com/..."           # optional → "Code ↗" pill
+data: "https://..."                      # optional → "Data ↗" pill
 behind_the_scene: "post-slug"            # optional → "Behind the Scene →" pill
 ---
 ```
 
 Field semantics:
 - **Title link**: always external. Uses `doi_url`. If absent, the title renders unlinked.
-- **`fulltext`** (preferred) / `full_text` (legacy): static asset path or external URL → "Full text ↗" pill.
-- **`behind_the_scene`** (preferred) / `bts` (legacy): posts-relative slug, absolute path, or external URL → "Behind the Scene →" pill.
+- **Action pills**: optional `pdf`, `fulltext`/`full_text`, `preprint`, `code`, `data`, and `behind_the_scene`/`bts`. When none are set on a publication, the `.pub-actions` column is omitted so rows span full width cleanly.
 - **No DOI button**: The title is the journal link; a separate DOI button would be redundant.
 - **Author bolding & truncation**: `partials/publication-card.html` bolds any author name in `params.macademia.self_author` (string or list; legacy `selfAuthor` still works) and truncates lists longer than `params.macademia.publications.max_authors` (default `5`; set `0` to show all authors).
 
@@ -220,7 +245,7 @@ cascade:
   slides = "Slides"                # button label on talk/post pages
 ```
 
-Responsive navbar collapsing is controlled solely by CSS (`@media (max-width: 1020px)` in `site.css` — override in `custom_css` if desired); `navigation.js` reads the button's computed visibility rather than duplicating a breakpoint.
+Responsive navbar collapsing is controlled solely by CSS (`@media (max-width: 1080px)` in `site.css` — override in `custom_css` if desired); `navigation.js` reads the button's computed visibility rather than duplicating a breakpoint.
 
 ## Layout & partial map
 
