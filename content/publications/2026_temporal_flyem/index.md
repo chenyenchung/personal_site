@@ -20,6 +20,5 @@ year: 2025
 tags:
   - "visual-system-patterning"
 featured: true
-featured_weight: 2
 cofirst: "2"
 ---

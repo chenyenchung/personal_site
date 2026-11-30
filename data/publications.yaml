@@ -14,10 +14,10 @@
   doi: 10.64898/2026.08.09.743789
   journal: bioRxiv
   journal_short: bioRxiv
+  code: https://github.com/chenyenchung/scbamop
   tags:
     - visual-system-patterning
   featured: true
-  featured_weight: 1
 
 - slug: 2026_regulatory_logic
   label: Regulatory logic of neuronal differentiation in the Drosophila visual system
@@ -55,7 +55,6 @@
     - visual-system-patterning
   cofirst: 2
   featured: true
-  featured_weight: 2
 
 - slug: 2026_patterning_selector
   label: A model of how spatial, temporal, and Notch cues instruct selector expression
@@ -95,6 +94,7 @@
 - slug: 2023_split_G4
   label: Predictive cell-type-specific split-GAL4 reagents
   doi: 10.1073/pnas.2307451120
+  code: https://github.com/chenyenchung/scMarco
   tags:
     - visual-system-patterning
   featured: true
