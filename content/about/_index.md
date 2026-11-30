@@ -5,7 +5,7 @@ authors:
   - Yen-Chung Chen
 ---
 
-I am currently an Adjunct Assistant Professor of Research in the Chen Lab at Temple University, where I am working on [scMarco](/software/) and computational methods for cell-type-specific marker discovery during my post-Ph.D. transition. I completed my Ph.D. in Biology in Claude Desplan's lab at New York University in August 2026.
+I currently hold a part-time research appointment at Temple University as an Adjunct Research Assistant Professor, where I am working on [scMarco](/software/) and computational methods for cell-type-specific marker discovery. I completed my Ph.D. in Biology in Claude Desplan's lab at New York University in August 2026.
 
 My research focuses on developmental gene regulation and the mechanisms by which cellular context alters cis-regulatory interpretation. Combining single-nucleus transcriptomic and chromatin accessibility profiling, genetic perturbation, imaging, and quantitative modeling, I work to connect regulatory sequence with durable neuronal fates and circuit organization.
 
