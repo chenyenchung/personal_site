@@ -4,7 +4,7 @@
   <section class="home-hero">
     <div class="home-hero-avatar-wrap">
       {{ with .Site.Params.avatar }}
-        <img class="home-avatar" src="{{ . | relURL }}" alt="{{ $home.avatar_alt | default $.Site.Title }}">
+        <img class="home-avatar" src="{{ . | relURL }}" alt="{{ $home.avatar_alt | default $.Site.Title }}" width="110" height="110" decoding="async">
       {{ end }}
     </div>
     <div class="home-hero-copy">

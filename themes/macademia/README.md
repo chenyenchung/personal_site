@@ -15,6 +15,7 @@ theme = "macademia"
   description = "Short site description."
   date_format = "2006-01-02"
   avatar = "img/avatar.jpg"
+  # og_image = "img/og-card.png"  # optional 1200x630 social card (avatar fallback uses summary card)
 
   [params.fonts]
     body = "\"EB Garamond\", Georgia, Cambria, \"Times New Roman\", serif"

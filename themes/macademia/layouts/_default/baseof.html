@@ -28,11 +28,18 @@
     {{- $cleanDesc := $desc | plainify | truncate 160 -}}
     {{- $fullTitle := cond .IsHome .Site.Title (printf "%s | %s" $pageTitle .Site.Title) -}}
     {{- $ogImage := "" -}}
+    {{- $twitterCard := "summary" -}}
     {{- with .Resources.GetMatch "featured.*" -}}
       {{- $ogImage = .Permalink -}}
+      {{- $twitterCard = "summary_large_image" -}}
     {{- else -}}
-      {{- with .Site.Params.avatar -}}
+      {{- with .Site.Params.og_image -}}
         {{- $ogImage = . | absURL -}}
+        {{- $twitterCard = "summary_large_image" -}}
+      {{- else -}}
+        {{- with .Site.Params.avatar -}}
+          {{- $ogImage = . | absURL -}}
+        {{- end -}}
       {{- end -}}
     {{- end }}
     <title>{{ $fullTitle }}</title>
@@ -47,7 +54,7 @@
     {{- with $ogImage }}
     <meta property="og:image" content="{{ . }}">
     {{- end }}
-    <meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
+    <meta name="twitter:card" content="{{ $twitterCard }}">
     <meta name="twitter:title" content="{{ $fullTitle }}">
     <meta name="twitter:description" content="{{ $cleanDesc }}">
     {{- with $ogImage }}

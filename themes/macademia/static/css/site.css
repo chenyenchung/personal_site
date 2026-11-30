@@ -298,6 +298,7 @@ img {
   border: 1px solid var(--rule);
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 20%;
   filter: sepia(0.15) saturate(0.85) brightness(0.92);
   box-shadow: 0 0 0 6px rgba(168, 196, 122, 0.06);
   background: radial-gradient(circle at 30% 25%, var(--matcha-soft) 0%, var(--surface) 70%);
@@ -1277,6 +1278,32 @@ a.badge:hover {
 }
 
 @media (max-width: 620px) {
+  body {
+    -webkit-font-smoothing: auto;
+  }
+
+  .prose,
+  .prose p,
+  .prose li {
+    color: var(--ink);
+  }
+
+  .prose {
+    font-size: 1.08rem;
+    line-height: 1.72;
+  }
+
+  .page-meta,
+  .search-meta,
+  .pub-venue,
+  .footer-inner {
+    font-size: 0.78rem;
+  }
+
+  .link-pill {
+    font-size: 0.76rem;
+  }
+
   .home-hero,
   .home-section,
   .page-shell,
