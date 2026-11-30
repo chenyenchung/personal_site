@@ -71,4 +71,29 @@
     {{- $items = $items | append $item -}}
   {{- end -}}
 {{- end -}}
+{{- $home := $macademia.home | default dict -}}
+{{- $projectSection := $home.project_section | default "projects" -}}
+{{- if in $allowed $projectSection -}}
+  {{- range (partial "macademia/project-items.html" (dict "site" .Site)) -}}
+    {{- $termPlain := "" -}}
+    {{- with $.Site.GetPage (printf "/tags/%s" .tag) -}}
+      {{- $termPlain = .Plain -}}
+    {{- end -}}
+    {{- $projectContent := delimit (slice .tag .label .summary $termPlain) " " -}}
+    {{- $projectItem := dict
+      "title" .label
+      "summary" (.summary | plainify)
+      "content" ($projectContent | plainify | truncate 4000)
+      "authors" (slice)
+      "tags" (slice .tag)
+      "categories" (slice)
+      "projects" (slice .tag .label)
+      "section" $projectSection
+      "type" "project"
+      "date" ""
+      "permalink" (partial "macademia/project-url.html" (dict "tag" .tag))
+    -}}
+    {{- $items = $items | append $projectItem -}}
+  {{- end -}}
+{{- end -}}
 {{- $items | jsonify -}}

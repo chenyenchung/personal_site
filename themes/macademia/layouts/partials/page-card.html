@@ -1,9 +1,13 @@
 {{ $page := . }}
 {{ $showImage := true }}
+{{ $heading := "h2" }}
 {{ if reflect.IsMap . }}
   {{ $page = .page }}
   {{ if isset . "showImage" }}
     {{ $showImage = .showImage }}
+  {{ end }}
+  {{ with .heading }}
+    {{ $heading = . }}
   {{ end }}
 {{ end }}
 {{ $image := "" }}
@@ -13,11 +17,25 @@
 <article class="item-card{{ if not $image }} no-image{{ end }}">
   {{ with $image }}
     <a class="item-card-image" href="{{ $page.RelPermalink }}" aria-label="{{ $page.Title }}">
-      <img src="{{ .RelPermalink }}" alt="">
+      {{- if ne .MediaType.SubType "svg" -}}
+        {{- $thumb1x := .Fill "220x165 q85" -}}
+        {{- $thumb2x := .Fill "440x330 q85" -}}
+        <img
+          src="{{ $thumb1x.RelPermalink }}"
+          srcset="{{ $thumb1x.RelPermalink }} 220w, {{ $thumb2x.RelPermalink }} 440w"
+          sizes="(max-width: 620px) 220px, 110px"
+          width="{{ $thumb1x.Width }}"
+          height="{{ $thumb1x.Height }}"
+          loading="lazy"
+          decoding="async"
+          alt="">
+      {{- else -}}
+        <img src="{{ .RelPermalink }}" loading="lazy" decoding="async" alt="">
+      {{- end -}}
     </a>
   {{ end }}
   <div class="item-card-body">
-    <h2><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+    {{ printf "<%s><a href=\"%s\">%s</a></%s>" $heading $page.RelPermalink ($page.Title | htmlEscape) $heading | safeHTML }}
     {{ partial "page-meta.html" $page }}
     {{ $summary := $page.Params.summary | default $page.Summary }}
     {{ with $summary }}

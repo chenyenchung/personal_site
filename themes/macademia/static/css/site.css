@@ -472,9 +472,11 @@ img {
 
 .section-divider-label {
   flex: 0 0 auto;
+  margin: 0;
   color: var(--ink-faint);
   font-family: var(--font-mono);
   font-size: 0.9rem;
+  font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -706,6 +708,7 @@ img {
 }
 
 .item-card h2,
+.item-card h3,
 .search-result h2 {
   margin: 0;
   font-family: var(--font-display);
@@ -716,6 +719,7 @@ img {
 }
 
 .item-card h2 a,
+.item-card h3 a,
 .search-result h2 a {
   color: var(--ink);
   text-decoration: none;
@@ -728,6 +732,7 @@ img {
 }
 
 .item-card h2 a:hover,
+.item-card h3 a:hover,
 .search-result h2 a:hover {
   background-size: 100% 1.5px;
   color: var(--ink);

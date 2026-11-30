@@ -32,7 +32,24 @@
       </header>
       {{ with .Resources.GetMatch "featured.*" }}
         <figure class="page-featured-image">
-          <img src="{{ .RelPermalink }}" alt="">
+          {{- if and (ne .MediaType.SubType "svg") (gt .Width 760) -}}
+            {{- $img1x := .Resize "760x q85" -}}
+            {{- $img2x := . -}}
+            {{- if gt .Width 1520 -}}
+              {{- $img2x = .Resize "1520x q85" -}}
+            {{- end -}}
+            <img
+              src="{{ $img1x.RelPermalink }}"
+              srcset="{{ $img1x.RelPermalink }} {{ $img1x.Width }}w, {{ $img2x.RelPermalink }} {{ $img2x.Width }}w"
+              sizes="(max-width: 760px) 100vw, 760px"
+              width="{{ $img1x.Width }}"
+              height="{{ $img1x.Height }}"
+              loading="lazy"
+              decoding="async"
+              alt="{{ $.Params.image_alt | default "" }}">
+          {{- else -}}
+            <img src="{{ .RelPermalink }}" loading="lazy" decoding="async" alt="{{ $.Params.image_alt | default "" }}">
+          {{- end -}}
         </figure>
       {{ end }}
       <div class="prose">

@@ -1,8 +1,9 @@
 {{ $label := .label }}
 {{ $href := .href }}
 {{ $linkLabel := .linkLabel }}
+{{ $heading := .heading | default "h2" }}
 <div class="section-divider">
-  <span class="section-divider-label">{{ $label }}</span>
+  {{ printf "<%s class=\"section-divider-label\">%s</%s>" $heading ($label | htmlEscape) $heading | safeHTML }}
   <span class="section-divider-rule" aria-hidden="true"></span>
   {{ with $href }}
     <a class="section-divider-link" href="{{ . }}">{{ $linkLabel }} <span aria-hidden="true">→</span></a>

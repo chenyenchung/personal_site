@@ -1,9 +1,13 @@
 {{ $page := . }}
 {{ $showProject := true }}
+{{ $heading := "h2" }}
 {{ if reflect.IsMap . }}
   {{ $page = .page }}
   {{ if isset . "showProject" }}
     {{ $showProject = .showProject }}
+  {{ end }}
+  {{ with .heading }}
+    {{ $heading = . }}
   {{ end }}
 {{ end }}
 {{ $titleHref := $page.Params.doi_url }}
@@ -25,13 +29,11 @@
     <div class="pub-year">{{ $page.Date.Format "2006" }}</div>
   {{ end }}
   <div class="pub-body">
-    <h2 class="pub-title">
-      {{ if $titleHref }}
-        <a href="{{ $titleHref }}" target="_blank" rel="noopener">{{ $page.Title }}</a>
-      {{ else }}
-        {{ $page.Title }}
-      {{ end }}
-    </h2>
+    {{- if $titleHref -}}
+      {{ printf "<%s class=\"pub-title\"><a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s</a></%s>" $heading $titleHref ($page.Title | htmlEscape) $heading | safeHTML }}
+    {{- else -}}
+      {{ printf "<%s class=\"pub-title\">%s</%s>" $heading ($page.Title | htmlEscape) $heading | safeHTML }}
+    {{- end -}}
     {{ with $page.Params.authors }}
       {{ $displayAuthors := . }}
       {{ $macademia := $page.Site.Params.macademia | default dict }}

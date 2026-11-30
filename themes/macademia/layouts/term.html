@@ -22,7 +22,24 @@
     </header>
     {{ with .Resources.GetMatch "featured.*" }}
       <figure class="page-featured-image">
-        <img src="{{ .RelPermalink }}" alt="{{ $.Params.image_alt | default "" }}">
+        {{- if and (ne .MediaType.SubType "svg") (gt .Width 760) -}}
+          {{- $img1x := .Resize "760x q85" -}}
+          {{- $img2x := . -}}
+          {{- if gt .Width 1520 -}}
+            {{- $img2x = .Resize "1520x q85" -}}
+          {{- end -}}
+          <img
+            src="{{ $img1x.RelPermalink }}"
+            srcset="{{ $img1x.RelPermalink }} {{ $img1x.Width }}w, {{ $img2x.RelPermalink }} {{ $img2x.Width }}w"
+            sizes="(max-width: 760px) 100vw, 760px"
+            width="{{ $img1x.Width }}"
+            height="{{ $img1x.Height }}"
+            loading="lazy"
+            decoding="async"
+            alt="{{ $.Params.image_alt | default "" }}">
+        {{- else -}}
+          <img src="{{ .RelPermalink }}" loading="lazy" decoding="async" alt="{{ $.Params.image_alt | default "" }}">
+        {{- end -}}
         {{ with $.Params.image_caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
       </figure>
     {{ else }}
@@ -62,13 +79,13 @@
             {{ if eq $childClass "publications" }}
               <div class="pub-row-list">
                 {{ range $matches.ByDate.Reverse }}
-                  {{ partial "publication-card.html" (dict "page" . "showProject" false) }}
+                  {{ partial "publication-card.html" (dict "page" . "showProject" false "heading" "h3") }}
                 {{ end }}
               </div>
             {{ else }}
               <div class="item-list compact">
                 {{ range $matches.ByDate.Reverse }}
-                  {{ partial "page-card.html" . }}
+                  {{ partial "page-card.html" (dict "page" . "heading" "h3") }}
                 {{ end }}
               </div>
             {{ end }}
@@ -99,7 +116,7 @@
           <h2>{{ partial "macademia/section-name.html" (dict "site" .Site "section" $pubSection) }}</h2>
           <div class="pub-row-list">
             {{ range $pubPages }}
-              {{ partial "publication-card.html" . }}
+              {{ partial "publication-card.html" (dict "page" . "heading" "h3") }}
             {{ end }}
           </div>
         </section>

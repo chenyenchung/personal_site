@@ -49,7 +49,7 @@
         ) }}
         <div class="project-grid">
           {{ range $featuredProjects }}
-            {{ partial "project-card.html" (dict "site" $.Site "tag" .tag) }}
+            {{ partial "project-card.html" (dict "site" $.Site "tag" .tag "heading" "h3") }}
           {{ end }}
         </div>
       </section>
@@ -68,7 +68,7 @@
         <div class="pub-row-list">
           {{ $showPubProject := $home.publications_show_project | default false }}
           {{ range $featured }}
-            {{ partial "publication-card.html" (dict "page" . "showProject" $showPubProject) }}
+            {{ partial "publication-card.html" (dict "page" . "showProject" $showPubProject "heading" "h3") }}
           {{ end }}
         </div>
       </section>
@@ -87,7 +87,7 @@
         ) }}
         <div class="item-list compact">
           {{ range $recent }}
-            {{ partial "page-card.html" (dict "page" . "showImage" false) }}
+            {{ partial "page-card.html" (dict "page" . "showImage" false "heading" "h3") }}
           {{ end }}
         </div>
       </section>
