@@ -2,14 +2,7 @@
 title: Terms
 date: "2020-06-04T00:00:00+01:00"
 draft: false
-share: false
-commentable: false
-editable: false
-
-# Optional header image (relative to `static/img/` folder).
-header:
-  caption: "Photo by [Dan Dimmock](https://unsplash.com/@dandimmock) on [Unsplash](https://unsplash.com/)"
-  image: "terms.jpg"
+exclude_search: true
 ---
 
 The contents provided on this website are for information purposes only. I have no intention to provide professional advice via this website, and the information is for discussion and communication only. Please consult a professional person before applying any information posted on this website. 

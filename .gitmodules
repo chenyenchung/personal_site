@@ -1,3 +1,3 @@
-[submodule "themes/hugo-academic"]
-	path = themes/hugo-academic
-	url = https://github.com/gcushen/hugo-academic.git
+[submodule "themes/macademia"]
+	path = themes/macademia
+	url = https://github.com/chenyenchung/hugo-macademia.git

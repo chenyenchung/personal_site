@@ -1,0 +1,12 @@
+{{ $size := .size | default 32 }}
+<span class="hanko" style="width: {{ $size }}px; height: {{ $size }}px;" aria-hidden="true">
+  <svg viewBox="0 0 32 32" width="{{ $size }}" height="{{ $size }}" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1.5" y="1.5" width="29" height="29" rx="5" fill="var(--bg, #2a211a)" stroke="var(--matcha-soft, #7a8f5a)" stroke-width="1.45"/>
+    <path d="M 12.63 25.25 C 8.59 23.98 5.51 19.73 5.68 15.28 C 5.85 10.83 9.29 6.58 13.78 5.53 Q 15.21 6.51 14.30 7.98 C 10.82 8.62 7.87 11.74 7.47 15.40 C 7.07 19.07 9.30 23.00 12.90 24.51 Q 13.10 25.00 12.63 25.25 Z" fill="var(--matcha, #a8c47a)"/>
+    <path d="M 19.37 6.75 C 23.41 8.02 26.49 12.27 26.32 16.72 C 26.15 21.17 22.71 25.42 18.22 26.47 Q 16.79 25.49 17.70 24.02 C 21.18 23.38 24.13 20.26 24.53 16.60 C 24.93 12.93 22.70 9.00 19.10 7.49 Q 18.90 7.00 19.37 6.75 Z" fill="var(--matcha-deep, #607348)"/>
+    <path d="M 16.0 21.2 L 16.0 16.1 C 16.0 14.0 14.6 12.6 12.6 11.4" fill="none" stroke="var(--ink, #ece3d2)" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M 16.0 16.1 C 16.0 14.0 17.4 12.6 19.4 11.4" fill="none" stroke="var(--ink, #ece3d2)" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="12.5" cy="11.3" r="1.42" fill="var(--matcha, #a8c47a)"/>
+    <circle cx="19.5" cy="11.3" r="1.8" fill="var(--seal, #b85a45)"/>
+  </svg>
+</span>

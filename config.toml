@@ -1,75 +1,33 @@
-# Configuration of Hugo
-# Guide: https://sourcethemes.com/academic/docs/get-started/
-# Hugo Documentation: https://gohugo.io/getting-started/configuration/#all-configuration-settings
-#
-# This file is formatted using TOML syntax - learn more at https://learnxinyminutes.com/docs/toml/
-# Each configuration section is defined by a name in square brackets (e.g. `[outputs]`).
-
-# Title of your site
+baseURL = "https://www.yenchungchen.com/"
 title = "Yen-Chung Chen"
-
-# The URL of your site.
-# End your URL with a `/` trailing slash, e.g. `https://example.com/`.
-baseurl = "https://www.yenchungchen.com/"
-
-# Enter a copyright notice to display in the site footer.
-# To display a copyright symbol, type `&copy;`. For current year, type `{year}`.
-
 copyright = "&copy; Yen-Chung Chen 2015 - {year}"
+theme = "macademia"
 
-
-# Enable analytics by entering your Google Analytics tracking ID
-googleAnalytics = "UA-137049484-1"
-
-############################
-## Advanced options below ##
-############################
-
-# Name of Academic theme folder in `themes/`.
-theme = "hugo-academic"
-
-# Get last modified date for content from Git?
-enableGitInfo = false
-
-# Default language to use (if you setup multilingual support)
 defaultContentLanguage = "en"
-hasCJKLanguage = true  # Set `true` for Chinese/Japanese/Korean languages.
-defaultContentLanguageInSubdir = false
-removePathAccents = true  # Workaround for https://github.com/gohugoio/hugo/issues/5687
+removePathAccents = true
+summaryLength = 30
+enableRobotsTXT = true
 
-summaryLength = 30  # Listing summary length in words. Also, see `abstract_length` in `params.toml`.
-paginate = 10  # Number of items per page in paginated lists.
-enableEmoji = true
-footnotereturnlinkcontents = "<sup>^</sup>"
-ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "_cache$"]
+[taxonomies]
+  tag = "tags"
 
-# Workaround Hugo publishing taxonomy URLs as plurals - consistently use singular across Academic.
 [permalinks]
-  authors = "/author/:slug/"
-  tags = "/tag/:slug/"
-  categories = "/category/:slug/"
-  publication_types = "/publication-type/:slug/"
-  post = "/:year/:month/:day/:slug/"
+  posts = "/posts/:slug/"
+  publications = "/publications/:slug/"
+  talks = "/talks/:slug/"
 
 [outputs]
-  home = [ "HTML", "RSS", "JSON", "WebAppManifest" ]
-  section = [ "HTML", "RSS" ]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
 
-[mediaTypes."application/manifest+json"]
-  suffixes = ["webmanifest"]
-
-[outputFormats.WebAppManifest]
-  mediaType = "application/manifest+json"
-  rel = "manifest"
-
-# Configure the Markdown renderer.
 [markup]
   defaultMarkdownHandler = "goldmark"
   [markup.goldmark]
     [markup.goldmark.renderer]
-      unsafe = true  # Enable user to embed HTML snippets in Markdown content.
+      unsafe = true
   [markup.highlight]
-    codeFences = false  # Disable Hugo's code highlighter as it conflicts with Academic's highligher.
+    codeFences = true
+    style = "gruvbox"
   [markup.tableOfContents]
     startLevel = 2
     endLevel = 3
@@ -77,44 +35,191 @@ ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "
 [imaging]
   resampleFilter = "lanczos"
   quality = 90
-  anchor = "smart"  # Anchor for cropping. Options include Smart and Center.
+  anchor = "smart"
 
-# Taxonomies.
-[taxonomies]
-  tag = "tags"
-  category = "categories"
-  publication_type = "publication_types"
-  author = "authors"
+[params]
+  description = "Developmental neurobiology, gene regulation, and machine learning."
+  date_format = "2006-01-02"
+  avatar = "img/avatar.jpg"
 
-# Related content.
-[related]
-  threshold = 80.0
-  includeNewer = true
-  toLower = true
+  [params.fonts]
+    body = "\"EB Garamond\", Georgia, Cambria, \"Times New Roman\", serif"
+    google_stylesheets = [
+      "https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    ]
 
-  [[related.indices]]
-    name = "title"
-    weight = 60.0
+  [params.macademia]
+    self_author = ["Yen-Chung Chen", "Y-C. Chen"]
 
-  [[related.indices]]
-    name = "summary"
-    weight = 50.0
+  [params.macademia.home]
+    eyebrow = "Developmental Neurobiology / Gene Regulation / Machine Learning"
+    role = "Adjunct Research Assistant Professor, Temple University"
+    avatar_alt = "Portrait of Yen-Chung Chen"
+    summary_section = "about"
+    publications_section = "publications"
+    publications_title = "Featured Publications"
+    publications_link_label = "All publications"
+    publications_count = 5
+    project_section = "projects"
+    project_title = "Projects"
+    project_link_label = "All projects"
+    posts_section = "posts"
+    posts_title = "Recent Posts"
+    posts_link_label = "All posts"
+    posts_count = 4
 
-  [[related.indices]]
-    name = "tags"
-    weight = 80.0
+  [params.macademia.navigation]
+    hide_empty_sections = true
 
-  [[related.indices]]
-    name = "categories"
-    weight = 70.0
+  [[params.macademia.projects.items]]
+    tag = "visual-system-patterning"
+    label = "Visual System Patterning"
+    summary = "How spatial, temporal, and Notch cues act through chromatin memory and cis-regulatory logic to generate neuronal diversity in the Drosophila visual system."
+    featured = true
 
-  [[related.indices]]
-    name = "authors"
-    weight = 20.0
+  [[params.macademia.projects.items]]
+    tag = "cell-type-targeting"
+    label = "Cell-Type Targeting"
+    summary = "Finding marker combinations that single out cell types in single-cell data, robust to clustering resolution, and turning them into reagents."
+    featured = true
 
-[privacy]
-  [privacy.googleAnalytics]
-    anonymizeIP = true
-    disable = false
-    respectDoNotTrack = true
-    useSessionStorage = false
+  [[params.macademia.projects.items]]
+    tag = "spinal-motor-neuron-development"
+    label = "Spinal Motor Neuron Development"
+    summary = "Transcriptional specification, hPSC differentiation, and selective vulnerability of mammalian spinal motor neuron subtypes."
+    featured = false
+
+  [[params.macademia.projects.items]]
+    tag = "collaborations"
+    label = "Collaborations"
+    summary = "Cross-lab collaborations in single-cell genomics, social-insect plasticity, comparative atlases, and post-transcriptional regulation."
+    featured = false
+
+  [params.macademia.search]
+    enabled = true
+    placeholder = "Search posts, publications, projects"
+
+  [params.macademia.profile]
+    show_on_sections = ["about"]
+
+  [[params.macademia.profile.links]]
+    key = "email"
+    icon = "mail"
+    name = "Email"
+    handle = "ycc520@nyu.edu"
+    url = "mailto:ycc520@nyu.edu"
+    enabled = true
+
+  [[params.macademia.profile.links]]
+    key = "google_scholar"
+    icon = "scholar"
+    name = "Google Scholar"
+    handle = "JtsGxWEAAAAJ"
+    url = "https://scholar.google.com/citations?user=JtsGxWEAAAAJ"
+    enabled = true
+
+  [[params.macademia.profile.links]]
+    key = "orcid"
+    icon = "orcid"
+    name = "ORCID"
+    handle = "0000-0002-8529-1251"
+    url = "https://orcid.org/0000-0002-8529-1251"
+    enabled = true
+
+  [[params.macademia.profile.links]]
+    key = "github"
+    icon = "github"
+    name = "GitHub"
+    handle = "chenyenchung"
+    url = "https://github.com/chenyenchung"
+    enabled = true
+
+  [[params.macademia.profile.links]]
+    key = "bluesky"
+    icon = "bluesky"
+    name = "Bluesky"
+    handle = "ycchentw.bsky.social"
+    url = "https://bsky.app/profile/ycchentw.bsky.social"
+    enabled = true
+
+  [params.macademia.theme]
+    custom_css = []
+
+  [params.macademia.labels]
+    slides = "Slides"
+
+  [[params.macademia.footer.links]]
+    name = "Privacy"
+    url = "/privacy/"
+
+  [[params.macademia.footer.links]]
+    name = "Terms"
+    url = "/terms/"
+
+  [params.macademia.sections.posts]
+    class = "post"
+    name = "Posts"
+
+  [params.macademia.sections.talks]
+    class = "post"
+    name = "Talks"
+
+  [params.macademia.sections.projects]
+    class = "project-tags"
+    name = "Projects"
+
+  [params.macademia.sections.software]
+    class = "resources"
+    name = "Software"
+
+  [params.macademia.sections.publications]
+    class = "publications"
+    name = "Publications"
+
+  [params.macademia.sections.about]
+    class = "page"
+    name = "About"
+
+  [params.macademia.sections.awards]
+    class = "page"
+    name = "Awards"
+
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 10
+
+[[menu.main]]
+  name = "Posts"
+  url = "/posts/"
+  weight = 20
+
+[[menu.main]]
+  name = "Publications"
+  url = "/publications/"
+  weight = 30
+
+[[menu.main]]
+  name = "Projects"
+  url = "/projects/"
+  weight = 40
+
+[[menu.main]]
+  name = "Software"
+  url = "/software/"
+  weight = 45
+
+[[menu.main]]
+  name = "Awards"
+  url = "/awards/"
+  weight = 50
+
+[[menu.main]]
+  name = "Talks"
+  url = "/talks/"
+  weight = 60
+
+[[menu.main]]
+  name = "CV"
+  url = "/cv/current_cv.pdf"
+  weight = 90
