@@ -1,7 +1,7 @@
 ---
 title: "Temporal regulation of a spatial patterning factor in Drosophila neurogenesis"
 slug: "2026_temporal_spatial_factor"
-date: "2026-08-11"
+date: "2026-08-12"
 summary: "2026 bioRxiv"
 authors:
   - "Rose Coyne"

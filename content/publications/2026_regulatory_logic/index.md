@@ -1,7 +1,7 @@
 ---
 title: "Regulatory logic of neuronal differentiation in the Drosophila visual system"
 slug: "2026_regulatory_logic"
-date: "2026-08-01"
+date: "2026-08-25"
 summary: "2026 PNAS"
 authors:
   - "McKenzie Treese"

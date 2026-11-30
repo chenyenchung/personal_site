@@ -1,7 +1,7 @@
 ---
-title: "A lineage-specific peptide suppresses juvenile hormone to drive reproductive and longevity reprogramming in ants"
+title: "A Lineage-Specific Peptide Suppresses Juvenile Hormone to Drive Reproductive and Longevity Reprogramming in Ants"
 slug: "2026_ant_peptide_jh"
-date: "2026-05-23"
+date: "2026-05-25"
 summary: "2026 bioRxiv"
 authors:
   - "Long Ding"

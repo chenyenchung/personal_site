@@ -1,7 +1,7 @@
 ---
 title: "Layered social competition coordinates reproductive hierarchy formation in ants"
 slug: "2026_ant_hierarchy"
-date: "2026-05-11"
+date: "2026-05-14"
 summary: "2026 bioRxiv"
 authors:
   - "Shao Zhi George Liu"

@@ -1,7 +1,7 @@
 ---
 title: "Spatial, temporal and Notch determination of terminal selector expression controls neuronal cell fate in the Drosophila optic lobe"
 slug: "2026_patterning_selector"
-date: "2026-04-16"
+date: "2026-05-01"
 summary: "2026 Nat Neurosci"
 authors:
   - "Félix Simon"
